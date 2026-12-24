@@ -1,0 +1,95 @@
+/* 百格与两天的试用内容 */
+.board {width:100%;min-width:0}
+#days {
+  display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); grid-template-rows:repeat(10,minmax(0,1fr));
+  gap:2.4%; width:100%; aspect-ratio:1; user-select:none; transform-origin:top left;
+}
+.tile { display:block; position:relative; min-width:0; min-height:0; }
+.face {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  transition:scale .2s,transform .26s cubic-bezier(.2,.7,.28,1), filter .26s;
+}
+span.tile .face { background:var(--empty); }
+.face img { width:100%; height:100%; display:block; }
+.face::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(ellipse 76% 70% at var(--x,50%) var(--y,50%), #ffffffed, #ffffff44 50%, transparent 88%);
+  opacity:0;
+  transition:opacity .26s;
+}
+a.tile:not(.mini) .face::after { mask: var(--icon) center/contain no-repeat; }
+.lit .face::after { opacity:1; transition-duration:.115s; }
+.lit, .tile:focus-visible { z-index:2; }
+.lit .face, .tile:focus-visible .face {
+  transform:perspective(180px) translateY(-4%) scale(1.04) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:scale .2s,transform .12s ease-out,filter .15s;
+}
+a.lit .face, a.tile:focus-visible .face { filter:brightness(1.2); scale:1.04 }
+
+a.tile::before {content:""; position:absolute; inset:-12%}
+a.tile[aria-expanded="true"] img {filter:brightness(1.22)}
+.mini canvas {display:block;position:absolute;pointer-events:none}
+.mini .face::after {display:none}
+a.mini .face {transform:none;scale:1}
+a.mini:is(.lit,:focus-visible) .face {filter:brightness(.7)}
+a.tile[aria-expanded="true"]::after {content:"";position:absolute;bottom:-14%;left:25%;width:50%;height:2px;background:var(--hot)}
+article h2 {font-size:clamp(26px,2.25vw,36px);margin:24px 0 9px;font-weight:750}
+.reading main {grid-template-columns:31% minmax(0,1fr);gap:6%}
+#work .demo:not(.expanded) {height:clamp(325px,46svh,590px);border:1px solid #343435;border-radius:10px;--pad:clamp(18px,2vw,30px);box-shadow:none}
+#work .demo header {height:50px;background:#1d1d1f;border-color:#303033}
+#expand,.caption {font-size:15px}
+#story,#layout article {padding:0}
+.experiment {
+  display:grid;place-items:center;position:relative;height:clamp(325px,46svh,590px);
+  container-type:size;overflow:hidden;border:1px solid #e5e5e6;border-radius:10px;
+  background:#fafafa;
+}
+.experiment button {cursor:pointer;color:var(--ink);background:transparent;border:0;padding:0;font:inherit}
+.experiment .toggle {position:absolute;right:22px;bottom:9px;min-height:44px;font-size:15px}
+.toggle:hover {color:var(--hot)}
+.matrix {width:min(72cqh,72cqw);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:1.87%}
+.matrix span {background:#464648;transition:transform .5s cubic-bezier(.22,.74,.23,1),background-color .25s}
+.matrix.merged span {transform:translate(var(--dx),var(--dy)) scale(1.055)}
+.matrix:not(.merged) span:hover {background:var(--hot);transition-duration:.08s}
+@media(max-width:950px) {
+  .matrix {width:min(64cqh,74cqw);margin-bottom:20px}
+  .experiment .toggle {right:16px;bottom:4px}
+}
+.story {max-width:38em;color:#363638;font-size:clamp(17px,1.25vw,20px);line-height:1.72}
+.story p {margin:0;text-wrap:balance}
+code {background:#ededee;color:var(--ink)}
+@media (min-width:901px) and (max-height:790px) {
+  main {padding-block:36px}
+  article h2 {margin:20px 0 10px}
+}
+@media (max-width:1100px) {
+  .wrap {width:90%}
+  .reading main {gap:5%}
+  .reading main {grid-template-columns:35% minmax(0,1fr)}
+}
+@media (max-width:760px) {
+  body {--head:64px}
+  .wrap {width:91%; max-width:525px}
+  h1 {font-size:18px}
+  h2 {font-size:18px}
+  .reading main {display:block;padding:18px 0 42px}
+  .reading .board {display:none}
+  article h2 {margin:18px 0 9px;font-size:26px}
+  #work .demo:not(.expanded) {height:clamp(328px,49svh,500px);--pad:15px}
+  #expand,.caption {font-size:14px}
+  a.tile:first-child::before {top:min(-12%,calc(112% - 44px)); left:min(-12%,calc(112% - 44px))}
+}
+/* 收起时保持退场内容的原始位置，百格可同时回到右侧。 */
+.leaving {position:fixed;pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+  .lit .face,a.lit .face,.tile:focus-visible .face {transform:none;scale:1}
+  .face::after {--x:50%;--y:50%}
+}

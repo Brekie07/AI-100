@@ -3,32 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#f8f8f5">
   <title>AI 百日计划</title>
   <link rel="stylesheet" href="vendor/xterm.css">
-  <style>
-    body { margin: 0; background: #0c0c0c; color: #ccc; }
-    main {
-      position: fixed;
-      inset: max(8px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right))
-             max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
-    }
-    #output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .xterm { height: 100%; }
-    .xterm-helper-textarea { font-size: 16px; }
-  </style>
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="home.css">
   <script defer src="vendor/xterm.js"></script>
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
+  <script defer src="work.js"></script>
+  <script defer src="days.js"></script>
+  <script defer src="home.js"></script>
 </head>
 <body>
-  <main id="terminal" aria-label="AI 百日计划，输入 001 阅读，输入 help 查看命令">
-    <noscript><pre>AI 百日计划
-
-001  初步建立网站
-
-请启用 JavaScript 使用终端。</pre></noscript>
+  <header class="toolbar">
+    <div class="wrap">
+      <a class="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 3 12l8 8M3 12h18"/></svg>AI 百日计划</a>
+      <a class="git" href="https://github.com/Brekie07/AI-100" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4 M5 4h11v11"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-label="AI 百日计划">
+      <div class="masthead">
+        <nav aria-label="站点导航">
+          <a class="identity" aria-current="page" href="#home">AI 百日计划</a>
+          <a class="git" href="https://github.com/Brekie07/AI-100" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4 M5 4h11v11"/></svg></a>
+        </nav>
+        <h1>每天做点事</h1>
+      </div>
+    </section>
+    <section class="board" aria-label="百日作品">
+      <nav id="days" aria-label="按天浏览作品"></nav>
+    </section>
+    <div id="work" hidden></div>
+    <div id="layout" hidden>
+      <section class="experiment" aria-label="百格拆分演示">
+        <button type="button" class="matrix" aria-label="合成一格"></button>
+        <button type="button" class="toggle">合成一格</button>
+      </section>
+      <article>
+        <h2>一天一格</h2>
+        <div class="story">
+          <p>第一格放了昨天的终端。今天做了这张百格图，就把它缩小放进第二格。</p>
+        </div>
+      </article>
+    </div>
   </main>
-  <div id="output" role="status"></div>
 </body>
 </html>

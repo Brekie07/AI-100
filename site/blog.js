@@ -1,6 +1,6 @@
-(() => {
+function mountBlog() {
   const posts = [
-    { id: '001', title: '初步建立网站', text: '从一片空白开始。' }
+    { id: '001', title: '初步建立网站', text: '第一天，给自己搭了个博客。' }
   ];
   const host = document.querySelector('#terminal');
   const term = new Terminal({
@@ -28,7 +28,8 @@
   });
 
   function resize() {
-    const size = Math.max(16, Math.min(24, Math.round(host.clientWidth / 60)));
+    if (!host.clientWidth || !host.clientHeight) return;
+    const size = Math.max(host.clientWidth < 500 ? 16 : 18, Math.min(24, Math.round(host.clientWidth / 60)));
     if (size !== term.options.fontSize) term.options.fontSize = size;
     fit.fit();
   }
@@ -37,7 +38,6 @@
   host.addEventListener('click', () => {
     if (!term.hasSelection()) term.focus();
   });
-  term.focus();
 
   const reader = document.querySelector('#output');
   const prompt = '> ';
@@ -135,5 +135,4 @@
 
   reader.textContent = list();
   term.write('AI 百日计划\r\n\r\n' + list() + '\r\n\r\n输入 help 查看命令\r\n' + prompt);
-})();
-
+}
