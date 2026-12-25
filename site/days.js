@@ -1,12 +1,9 @@
-const works = [
-  {day: 1, name: '终端博客', icon: 'terminal.svg', panel: document.querySelector('#work')},
-  {day: 2, name: '一天一格', mini: true, panel: document.querySelector('#layout')}
-];
+const works = catalog.map(item => ({...item, panel:document.getElementById(item.panelId)}));
+const fromIndex = new URLSearchParams(location.search).get('from')==='archive';
 const days = document.querySelector('#days');
 const board = document.querySelector('.board');
 const intro = document.querySelector('.intro');
 const back = document.querySelector('.back');
-const pad = n => String(n).padStart(3, '0');
 const byDay = new Map(works.map(w => [w.day, w]));
 // 按设备像素绘制等大的十行十列，避免缩放时出现粗细不一的线条。
 function tinyGrid(face) {
@@ -23,7 +20,7 @@ function tinyGrid(face) {
     canvas.width = canvas.height = size;
     canvas.style.width = canvas.style.height = size / ratio + 'px';
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#535357';
+    ctx.fillStyle = '#282726';
     for (let y = 0; y < 10; y++) {
       for (let x = 0; x < 10; x++) ctx.fillRect(x*pitch,y*pitch,side,side);
     }
@@ -62,29 +59,49 @@ for (let i = 0; i < 100; i++) {
   days.append(tile);
 }
 
-// 在不移动的外层测量坐标，只旋转里面的图案，避免鼠标停在边缘时反复触发。
-let active;
+// 每帧只用最新的指针位置。先读坐标，再更新高光，避免读写交替触发布局。
+let active, hoverFrame = 0, pointer, candidate;
 function reset() {
+  if (hoverFrame) cancelAnimationFrame(hoverFrame);
+  hoverFrame = 0;
+  pointer = candidate = null;
   if (active) active.classList.remove('lit');
   active = null;
+}
+function paintHover() {
+  hoverFrame = 0;
+  const {tile,clientX,clientY} = pointer;
+  // 掠过一格就离开时，不让沿途的每一格都弹起。
+  if (!selected && tile !== active && candidate !== tile) {
+    active?.classList.remove('lit');
+    active = null;
+    candidate = tile;
+    hoverFrame = requestAnimationFrame(paintHover);
+    return;
+  }
+  candidate = null;
+  pointer = null;
+  const r = tile.getBoundingClientRect();
+  if (!r.width || !r.height) return reset();
+  const clamp = n => Math.max(-.5,Math.min(.5,n));
+  const x = clamp((clientX-r.left)/r.width-.5);
+  const y = clamp((clientY-r.top)/r.height-.5);
+  if (tile !== active) {
+    active?.classList.remove('lit');
+    active = tile;
+    tile.classList.add('lit');
+  }
+  const strength = selected ? 14 : 8;
+  tile.style.setProperty('--x', (50+100*x).toFixed(1)+'%');
+  tile.style.setProperty('--y', (50+100*y).toFixed(1)+'%');
+  tile.style.setProperty('--rx', (-strength*y).toFixed(2)+'deg');
+  tile.style.setProperty('--ry', (strength*x).toFixed(2)+'deg');
 }
 function reflect(e) {
   const tile = e.target.closest('.tile');
   if (!tile || e.pointerType === 'touch') return reset();
-  if (tile !== active) {
-    reset();
-    active = tile;
-    tile.classList.add('lit');
-  }
-  const r = tile.getBoundingClientRect();
-  let x = (e.clientX - r.left) / r.width - .5;
-  let y = (e.clientY - r.top) / r.height - .5;
-  const clamp = n => Math.max(-.5,Math.min(.5,n));
-  x = clamp(x); y = clamp(y);
-  tile.style.setProperty('--x', (50 + 100*x) + '%');
-  tile.style.setProperty('--y', (50 + 100*y) + '%');
-  tile.style.setProperty('--rx', (-14*y) + 'deg');
-  tile.style.setProperty('--ry', (14*x) + 'deg');
+  pointer = {tile,clientX:e.clientX,clientY:e.clientY};
+  if (!hoverFrame) hoverFrame = requestAnimationFrame(paintHover);
 }
 days.addEventListener('pointermove', reflect);
 days.addEventListener('pointerleave', reset);
@@ -109,10 +126,10 @@ for (const control of [matrix,toggle]) {
   control.addEventListener('click',() => fold(!matrix.classList.contains('merged')));
 }
 window.addEventListener('keydown',e => {
-  if (e.key === 'Escape' && !e.isComposing && selected?.day === 2) back.click();
+  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
 });
 let selected;
-const narrow = matchMedia('(max-width:760px)');
+const narrow = matchMedia('(max-width:760px),(min-width:761px) and (max-width:1000px) and (max-aspect-ratio:9/10)');
 const glide = 'cubic-bezier(.32,0,.14,1)';
 const fade = 'cubic-bezier(.22,.75,.2,1)';
 let animations = [];
@@ -149,20 +166,28 @@ function exit(node, mobileBoard = false, opacity = 1) {
 
 // 同一块百格在首页和详情之间平移缩放。
 function moveBoard(before, opening) {
+  const end = getComputedStyle(days).transform;
+  days.style.transform = 'none';
   const after = days.getBoundingClientRect();
-  const start = 'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px) scale('+before.width/after.width+')';
-  play(days,[{transform:start},{transform:'none'}],620,opening ? 0 : 65,glide);
+  days.style.removeProperty('transform');
+  const start = 'translate('+(before.left-after.left+(before.width-after.width)/2)+'px,'+
+    (before.top-after.top+(before.height-after.height)/2)+'px) scale('+before.width/after.width+')';
+  play(days,[{transform:start,transformOrigin:'center'},{transform:end,transformOrigin:'center'}],620,opening ? 0 : 65,glide);
 }
 
 function render(animate = true) {
   const next = works.find(w => location.hash === '#' + pad(w.day));
-  if (animate && next === selected) return;
+  if (animate && next === selected) {
+    if(!next && location.hash==='#home')window.scrollTo(0,0);
+    return;
+  }
   const old = selected;
   const open = Boolean(next);
   const changing = Boolean(old) !== open;
-  const motion = animate && !reduce.matches;
+  const motion = animate && !reduce.matches && window.scrollY < 48;
   const mobile = narrow.matches;
   const before = days.getBoundingClientRect();
+  days.style.removeProperty('transform');
   const oldOpacity = old ? getComputedStyle(old.panel).opacity : 0;
   for (const animation of animations) animation.cancel();
   animations = [];
@@ -176,16 +201,19 @@ function render(animate = true) {
   if (motion && changing && open) exit(mobile ? board : intro,mobile);
   selected = next;
   document.body.classList.toggle('reading',open);
-  back.setAttribute('aria-label',open ? '返回百格首页' : 'AI 百日计划首页');
+  const toIndex = open && fromIndex;
+  back.href = toIndex ? 'archive.html#day-'+pad(next.day) : '#home';
+  back.lastChild.textContent = toIndex ? '作品索引' : 'AI 百日计划';
+  back.setAttribute('aria-label', toIndex ? '返回作品索引' : '返回百格首页');
   for (const w of works) {
     days.children[w.day-1].setAttribute('aria-expanded',String(w === next));
   }
   document.title = open ? next.name + ' · AI 百日计划' : 'AI 百日计划';
   if (next?.day === 1) {
     showWork();
-  } else if (next?.day === 2) {
+  } else if (next) {
     next.panel.hidden = false;
-    fold(false);
+    if(next.day === 2)fold(false);
   } else {
     if (old) {
       days.children[old.day-1].focus({preventScroll:true});

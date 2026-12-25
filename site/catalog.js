@@ -1,0 +1,25 @@
+const catalog = [
+  {day:1, name:'终端博客', icon:'terminal.svg', panelId:'work'},
+  {day:2, name:'一天一格', mini:true, panelId:'layout'},
+  {day:3, name:'BREEKKK美学', icon:'k.svg', panelId:'signature'}
+];
+const pad = n => String(n).padStart(3, '0');
+// 封面使用相同的画幅，直接取自作品的视觉元素。
+function image(day){
+  const ink='#212120', red='#ff6149';
+  let content='';
+  if(day===3){
+    content='<rect width="300" height="200" fill="#101010"/><image href="signature.svg" x="28" y="28" width="244" height="144"/>';
+  }else if(day===2){
+    content='<rect width="300" height="200" fill="#f3f1ec"/><g transform="matrix(.72 .37 -.72 .37 150 26)">';
+    for(let i=0;i<100;i++){
+      const a=(i%10)*20.5, b=Math.floor(i/10)*20.5;
+      const col=i<2?ink:red;
+      content+='<path fill="'+col+'" d="M'+a+' '+b+'h16v16h-16Z"/>';
+    }
+    content+='</g>';
+  }else{
+    content='<rect width="300" height="200" fill="#242424"/><path d="M0 28H300" stroke="#666"/><path d="M19 14h8m8 0h8m8 0h8" stroke="#eee" stroke-width="7"/><path d="m85 75 41 37-41 37" fill="none" stroke="#fff" stroke-width="16"/><path d="M144 149h66" stroke="'+red+'" stroke-width="15"/>';
+  }
+  return '<svg viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+content+'</svg>';
+}

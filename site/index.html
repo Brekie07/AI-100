@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f8f8f5">
+  <meta name="theme-color" content="#faf9f5">
+  <script>if(location.hash==="#archive")location.replace("archive.html");if(!location.hash||location.hash==='#home'){document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),2500)}</script>
   <title>AI 百日计划</title>
   <link rel="stylesheet" href="vendor/xterm.css">
   <link rel="stylesheet" href="work.css">
@@ -13,28 +14,73 @@
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
   <script defer src="work.js"></script>
+  <script defer src="catalog.js"></script>
   <script defer src="days.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body>
   <header class="toolbar">
     <div class="wrap">
-      <a class="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 3 12l8 8M3 12h18"/></svg>AI 百日计划</a>
-      <a class="git" href="https://github.com/Brekie07/AI-100" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4 M5 4h11v11"/></svg></a>
+      <a class="back" href="#home"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg>AI 百日计划</a>
+      <a class="brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" class="mark" viewBox="0 0 1000 580" fill="currentColor" stroke="none" fill-rule="evenodd" role="img" aria-label="BREEKKK"><path d="M76 48Q88 28 135 34C181 39 209 69 201 87C194 105 124 142 74 200Q160 159 191 195C206 211 188 231 170 246C122 286 60 344 2 398C24 347 93 274 155 215Q136 205 78 226L50 237L47 218C60 177 139 116 171 82Q141 56 76 48Z"/><path d="M112 45C117 78 65 152 30 263L47 238Q18 320 7 297Q1 281 31 201L85 77Z"/><path d="M199 189Q215 185 229 182C275 171 308 179 288 208Q269 234 225 261L267 351Q243 335 215 281Q203 298 180 341Q176 302 214 202L199 206ZM219 201L204 257Q246 221 263 195Z"/><path d="M306 207Q346 198 382 214L318 224L302 260Q364 241 420 244L383 256L299 276L287 300Q307 304 370 287C350 309 263 341 265 309Q271 280 299 218L287 216Z"/><path d="M412 197L496 160L479 180L434 204L414 249L525 215Q493 240 409 266L387 324Q428 310 530 232Q442 335 388 346C353 348 386 287 390 274L372 276L396 254L417 207L399 209Z"/><path d="M490 361C508 287 577 201 602 136Q616 151 550 264Q595 221 654 201L561 271L605 283L596 296L530 288Z"/><path d="M598 342Q652 237 684 165Q704 154 694 184L651 255Q699 212 764 181L663 263L736 262L709 284L641 282Z"/><path d="M437 572Q694 311 987 14C864 173 671 358 437 572Z"/><path d="M725 286Q813 233 995 193Q946 217 842 251L759 293L939 287L902 305Q811 309 731 320Q693 322 725 286Z"/><path fill="#fa503a" d="M305 579L996 0L662 300Z"/></svg><b>AI 百日计划</b></a>
+      <nav class="links" aria-label="主导航">
+        <a href="#home" aria-current="page">首页</a>
+        <a href="archive.html">作品索引</a>
+        <a class="source" href="https://github.com/Brekie07/AI-100" target="_blank" rel="noopener">GitHub<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+        <button class="replay" title="重播开场" aria-label="重播开场"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1.4 7.3M4 4v6h6"/></svg></button>
+      </nav>
     </div>
   </header>
-  <main class="wrap">
+  <div class="scene">
+  <main class="wrap" id="home">
+    <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <section class="intro" aria-label="AI 百日计划">
       <div class="masthead">
-        <nav aria-label="站点导航">
-          <a class="identity" aria-current="page" href="#home">AI 百日计划</a>
-          <a class="git" href="https://github.com/Brekie07/AI-100" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4 M5 4h11v11"/></svg></a>
-        </nav>
-        <h1>每天做点事</h1>
+        <h1 aria-label="每天做点事"><span style="--i:0" aria-hidden="true">每</span><span style="--i:1" aria-hidden="true">天</span><span style="--i:2" aria-hidden="true">做</span><span style="--i:3" aria-hidden="true">点</span><span style="--i:4" aria-hidden="true">事</span><i></i></h1>
+        <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
+      </div>
+      <div class="deck" aria-label="作品预览">
+        <a class="sheets" href="#003" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <div class="picker">
+          <a class="pick" href="#003"><small>DAY 003</small><strong>BREEKKK美学</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
+        </div>
       </div>
     </section>
     <section class="board" aria-label="百日作品">
-      <nav id="days" aria-label="按天浏览作品"></nav>
+      <div class="instrument" aria-hidden="true">
+        <svg class="dial" viewBox="-400 -400 800 800">
+          <defs>
+            <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#5b4e43" stroke="none"/></pattern>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V5" stroke="#c4b7ae" stroke-width="1.5"/></pattern>
+          </defs>
+          <g class="plate">
+            <circle r="386" stroke-dasharray="1 5"/>
+            <circle r="350" fill="#f3f0e9" fill-opacity=".63"/>
+            <circle r="327"/>
+            <circle r="302" stroke-dasharray="4 5"/>
+            <path fill="url(#dots)" stroke="none" opacity=".28" d="M-327 0 A327 327 0 0 0 327 0Z"/>
+            <path fill="url(#hatch)" stroke="none" opacity=".55" d="M-337-94A350 350 0 0 1 -100-335L-94-313A327 327 0 0 0 -315-88Z"/>
+            <g class="ticks"></g>
+            <g stroke="var(--hot)" stroke-width="3" fill="none"><path d="M-350 0a350 350 0 0 1 36-155M350 0a350 350 0 0 1-36 155"/></g>
+            <path d="M0-392V392M-392 0H392" stroke-dasharray="15 5 2 5"/>
+            <g class="poles" fill="var(--hot)" stroke="none"><path d="M-7-370H7L0-355ZM-7 370H7L0 355Z"/></g>
+          </g>
+          <g class="planes">
+            <circle r="466" stroke-width=".85"/>
+            <path d="M-785 398 785-398M-732 410 732-410M-1250 0H790" stroke-width="1"/>
+            <path d="M-770 -220H700M-870 220H700" stroke-dasharray="4 6"/>
+            <path d="M-233 -252v38m-19 -19h38M233 252v-38m19 19h-38" stroke="#82756a" stroke-width="1.4"/>
+            <g fill="var(--hot)" stroke="none"><circle cx="-312" cy="158" r="5"/><circle cx="416" cy="-211" r="5"/><rect x="348" y="-2" width="5" height="5"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="splinters" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="grid-motion">
+        <nav id="days" aria-label="按天浏览作品"></nav>
+      </div>
     </section>
     <div id="work" hidden></div>
     <div id="layout" hidden>
@@ -49,6 +95,44 @@
         </div>
       </article>
     </div>
+    <div id="signature" hidden>
+      <button type="button" class="signature-stage" aria-label="重播 BREEKKK 开屏动画">
+        <img class="signature-poster" src="signature.svg" alt="BREEKKK">
+        <span class="play-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1.4 7.3M4 4v6h6"/></svg>重播动画</span>
+      </button>
+      <article>
+        <h2>BREEKKK美学</h2>
+        <div class="story"><p>写到最后一个 K，斜线一直拖到了左下角。做开屏时，我把它描成红色，让这一笔划开整个画面。</p></div>
+        <h3>个人风格样例</h3>
+        <div class="studies">
+          <button type="button"><img loading="lazy" src="study-01-type.png" alt="标题和导航的留白" width="1440" height="810"></button>
+          <button type="button"><img loading="lazy" src="study-02-layers.png" alt="圆形底纹与细线" width="1440" height="810"></button>
+          <button type="button"><img loading="lazy" src="study-03-stroke.png" alt="红白两笔" width="1440" height="810"></button>
+          <button type="button"><img loading="lazy" src="study-04-pixel.png" alt="像素猫与粗体字" width="1440" height="810"></button>
+          <button type="button"><img loading="lazy" src="study-05-list.png" alt="列表的选中状态" width="1440" height="810"></button>
+          <button type="button"><img loading="lazy" src="study-06-cards.png" alt="叠放的卡片" width="1440" height="810"></button>
+        </div>
+      </article>
+    </div>
   </main>
+  </div>
+  <div class="opening" aria-hidden="true">
+    <div class="shutters"><i></i><i></i></div>
+    <div class="start">
+      <div class="word"><svg xmlns="http://www.w3.org/2000/svg" class="mark" viewBox="0 0 1000 580" fill="currentColor" stroke="none" fill-rule="evenodd" role="img" aria-label="BREEKKK"><path d="M76 48Q88 28 135 34C181 39 209 69 201 87C194 105 124 142 74 200Q160 159 191 195C206 211 188 231 170 246C122 286 60 344 2 398C24 347 93 274 155 215Q136 205 78 226L50 237L47 218C60 177 139 116 171 82Q141 56 76 48Z"/><path d="M112 45C117 78 65 152 30 263L47 238Q18 320 7 297Q1 281 31 201L85 77Z"/><path d="M199 189Q215 185 229 182C275 171 308 179 288 208Q269 234 225 261L267 351Q243 335 215 281Q203 298 180 341Q176 302 214 202L199 206ZM219 201L204 257Q246 221 263 195Z"/><path d="M306 207Q346 198 382 214L318 224L302 260Q364 241 420 244L383 256L299 276L287 300Q307 304 370 287C350 309 263 341 265 309Q271 280 299 218L287 216Z"/><path d="M412 197L496 160L479 180L434 204L414 249L525 215Q493 240 409 266L387 324Q428 310 530 232Q442 335 388 346C353 348 386 287 390 274L372 276L396 254L417 207L399 209Z"/><path d="M490 361C508 287 577 201 602 136Q616 151 550 264Q595 221 654 201L561 271L605 283L596 296L530 288Z"/><path d="M598 342Q652 237 684 165Q704 154 694 184L651 255Q699 212 764 181L663 263L736 262L709 284L641 282Z"/><path d="M437 572Q694 311 987 14C864 173 671 358 437 572Z"/><path d="M725 286Q813 233 995 193Q946 217 842 251L759 293L939 287L902 305Q811 309 731 320Q693 322 725 286Z"/></svg></div>
+      <div class="fragments"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" class="stroke" viewBox="0 0 1000 580" fill="#fa503a" stroke="none" fill-rule="evenodd" aria-hidden="true"><path fill="#fa503a" d="M305 579L996 0L662 300Z"/></svg>
+      <i class="blade"></i>
+    </div>
+  </div>
+  <dialog id="study-view" aria-label="个人风格样例">
+    <img class="study-image" alt="">
+    <div class="study-controls">
+      <button type="button" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4l-8 8 8 8"/></svg></button>
+      <output aria-live="polite"></output>
+      <button type="button" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+      <button type="button" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>
