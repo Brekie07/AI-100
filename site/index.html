@@ -17,6 +17,8 @@
   <script defer src="catalog.js"></script>
   <script defer src="days.js"></script>
   <script defer src="home.js"></script>
+  <link rel="stylesheet" href="dial.css">
+  <script defer src="dial.js"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -40,9 +42,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="#003" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#004" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="#003"><small>DAY 003</small><strong>BREEKKK美学</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#004"><small>DAY 004</small><strong>从平面到立体</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -130,6 +132,65 @@
           </section>
         </div>
       </article>
+    </div>
+    <div id="compass" hidden>
+      <header class="compass-intro">
+        <h2>从平面到立体</h2>
+        <p class="question">平面图我挺喜欢的，但做成立体之后，总觉得哪里不对。<br>这个问题，今天还没有找到答案。</p>
+      </header>
+      <div class="comparison">
+        <img class="three" src="dial-render.webp" alt="白瓷上盘悬在分成三段的百日环上方" width="2160" height="1440" loading="lazy">
+        <img class="two" src="dial-line.svg" alt="同一视角下的罗盘线稿" width="1440" height="960" loading="lazy">
+        <span class="divider" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6m6-12 6 6-6 6"/></svg></i></span>
+        <input class="reveal" type="range" min="0" max="100" value="43" aria-label="拖动对照二维图与三维渲染">
+        <button class="flat" type="button" aria-label="查看完整二维图">2D</button>
+        <button class="solid" type="button" aria-label="查看完整三维渲染">3D</button>
+        <button class="large" type="button" aria-label="放大对照图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      </div>
+      <article>
+        <div class="process">
+          <section>
+            <button type="button"><img src="dial-origin.svg" loading="lazy" alt="从百格背后抽出来的罗盘"></button>
+            <h3><span>01</span>百格背后</h3>
+            <p>把首页的一百个格子拿掉，底下还有个罗盘。我想看看它立起来是什么样。</p>
+          </section>
+          <section>
+            <button type="button"><img src="dial-section.svg" loading="lazy" alt="微凸盘面的正视图和剖面图"></button>
+            <h3><span>02</span>从侧面看</h3>
+            <p>正面看是两个圆。从侧面看，我希望它像眼球，表面微微鼓起来，两条线从夹层里穿过。</p>
+          </section>
+          <section>
+            <button type="button"><img src="dial-first.webp" loading="lazy" alt="第一次把罗盘放在黄昏的山谷上空"></button>
+            <h3><span>03</span>第一次建模</h3>
+            <p>我想让它悬在山谷上空，像座神庙一样大。可看着这张图，我说不出它到底有多大。</p>
+          </section>
+          <section>
+            <!-- Photo by Claudio Schwarz on Unsplash · https://unsplash.com/photos/small-cabin-on-mountain-ridge-1qPKUgg0FLQ -->
+            <button type="button"><img src="dial-ridge.jpg" loading="lazy" alt="山脊上的一间小屋，背后是层层叠叠的远山"></button>
+            <h3><span>04</span>山脊上的小屋</h3>
+            <p>试着遮住山脊上那间小屋，再松开手。第一版罗盘里，可能就缺了这么一个能拿来比大小的参照物。</p>
+          </section>
+          <section>
+            <button type="button"><img src="dial-rings.jpg" loading="lazy" alt="几个朝不同方向倾斜的白色圆环"></button>
+            <h3><span>05</span>七轮选图</h3>
+            <p>从空间、造型到材质，前后选了七轮参考图。这几个环只要各自倾斜一点，看起来就像还在转。</p>
+          </section>
+          <section>
+            <button type="button"><img src="dial-low.webp" loading="lazy" alt="从低处看白瓷、雾玻璃和石墨之间的高差"></button>
+            <h3><span>06</span>再看罗盘</h3>
+            <p>第二版保留了完整的上盘，把下环拆成三段，逐级下沉。层次清楚了，可还是看不出它有多大。要是把镜头放到山脚下，抬头看呢？</p>
+          </section>
+        </div>
+      </article>
+      <dialog class="closer" aria-label="罗盘大图">
+        <div class="zoom-stage"></div>
+        <div class="zoom-nav">
+          <button type="button" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+          <output aria-live="polite"></output>
+          <button type="button" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M21 12H3M13 4l8 8-8 8"/></svg></button>
+          <button type="button" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+        </div>
+      </dialog>
     </div>
   </main>
   </div>

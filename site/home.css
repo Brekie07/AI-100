@@ -108,7 +108,8 @@ body:not(.reading) .board{touch-action:manipulation}
  .deck{position:relative;z-index:2}
  #days a.tile:first-child::before{inset:-12% -9% -9% -40%}
  #days a.tile.mini::before{inset:-12% -9% -9% -9%}
- #days a[href="#003"]::before{inset:-12% -32% -9% -9%}
+ #days a[href="#003"]::before{inset:-12% -9% -9% -9%}
+ #days a[href="#004"]::before{inset:-12% -32% -9% -9%}
 }
 @media(max-width:760px) and (max-height:700px){
  body:not(.reading) main#home{--size:min(58vw,29svh);row-gap:calc(var(--size)*.42 + 3px);padding:16px 0 20px}

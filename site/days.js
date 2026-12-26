@@ -45,12 +45,18 @@ for (let i = 0; i < 100; i++) {
       tile.classList.add('mini');
       tinyGrid(face);
     } else {
-      tile.style.setProperty('--icon','url(' + item.icon + ')');
+      const mask = location.protocol === 'file:' && item.day === 1 ? 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1ldGFsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2NTY1NjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyOTI5MmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHk9IjUiIHdpZHRoPSI1MiIgaGVpZ2h0PSI0MiIgcng9IjQiIGZpbGw9InVybCgjbWV0YWwpIi8+CiAgPHBhdGggZD0iTTQgNWg0NGE0IDQgMCAwIDEgNCA0djNIMFY5YTQgNCAwIDAgMSA0LTRaIiBmaWxsPSIjNzQ3NDc1Ii8+CiAgPHBhdGggZD0iTTQgNWgxM3Y3SDBWOWE0IDQgMCAwIDEgNC00WiIgZmlsbD0iI2UyZTJlMiIvPgogIDxwYXRoIGQ9Ik0xNyA1aDE3djdIMTd6IiBmaWxsPSIjYjBiMGIxIi8+CiAgPHBhdGggZD0ibTEwIDIxIDkgOS05IDlNMjcgMzloMTMiIHN0cm9rZT0iIzE2MTYxNyIgb3BhY2l0eT0iLjQiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTAgMTkgOSA5LTkgOU0yNyAzN2gxMyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg0K' : item.icon;
+      tile.style.setProperty('--icon','url(' + mask + ')');
       const icon = new Image();
       icon.alt = '';
       icon.draggable = false;
       icon.src = item.icon;
       face.append(icon);
+      if(item.day===4){
+        const line=new Image();
+        line.alt='';line.src='dial-icon.svg';
+        face.append(line);
+      }
     }
   } else {
     tile.setAttribute('aria-hidden','true');
@@ -126,7 +132,7 @@ for (const control of [matrix,toggle]) {
   control.addEventListener('click',() => fold(!matrix.classList.contains('merged')));
 }
 window.addEventListener('keydown',e => {
-  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
+  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || (selected?.day === 4 && !document.querySelector("#compass dialog").open) || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
 });
 let selected;
 const narrow = matchMedia('(max-width:760px),(min-width:761px) and (max-width:1000px) and (max-aspect-ratio:9/10)');
