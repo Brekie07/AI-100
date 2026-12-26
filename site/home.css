@@ -335,13 +335,17 @@ body:not(.reading) #days a .face{filter:drop-shadow(0 2px 1px #56332625)}
 .signature-stage.playing .signature-poster{animation:restoreMark 1.44s ease-out both}
 @keyframes restoreMark{0%,79%{opacity:0}100%{opacity:1}}
 .study-heading{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:clamp(20px,2vw,32px) 0 6px}
-#signature h3{font-size:clamp(18px,1.4vw,22px);margin:0;letter-spacing:-.025em}
+#signature .study-heading h2{margin:0}
+#signature h3{font-size:clamp(18px,1.4vw,22px);margin:14px 0 5px;line-height:1.35;letter-spacing:-.025em}
+.studies h3 span{color:#bf432d;font:600 .92em var(--mono);margin-right:.6em}
+.studies p{color:#494947;font-size:clamp(16px,1.14vw,19px);line-height:1.68;text-wrap:balance}
 .skill-download{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:clamp(15px,1.1vw,17px);font-weight:650;white-space:nowrap}
 .skill-download svg{width:1.23em;color:#db422c;stroke-width:2}
 .skill-download:is(:hover,:focus-visible){color:#bb3723}
 @media(max-width:360px){.study-heading{column-gap:5px}.skill-download{font-size:14px;gap:3px}}
-.studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.studies button{border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding:0;background:#fff}
+.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(16px,1.6vw,28px);margin-top:16px}
+@media(max-width:370px){#signature .study-heading h2{font-size:6.2vw}}
+.studies button{display:block;width:100%;cursor:zoom-in;border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding:0;background:#fff}
 .studies img{width:100%;height:auto;display:block}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .studies img{transition:transform .35s}
@@ -362,5 +366,7 @@ body:has(#study-view[open]){overflow:hidden}
   .signature-poster,.signature-stage.playing .opening{--signature:73cqw}
   .signature-poster{width:73cqw}
   .play-label{bottom:10px;right:14px;font-size:13px;gap:6px}
-  .studies{grid-template-columns:1fr 1fr;gap:8px}
+  .studies{grid-template-columns:1fr;gap:26px;margin-top:18px}
 }
+
+@media(min-width:761px) and (max-width:950px){.studies{grid-template-columns:1fr}}
