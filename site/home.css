@@ -334,7 +334,12 @@ body:not(.reading) #days a .face{filter:drop-shadow(0 2px 1px #56332625)}
 .signature-stage.playing .blade{width:150cqmax}
 .signature-stage.playing .signature-poster{animation:restoreMark 1.44s ease-out both}
 @keyframes restoreMark{0%,79%{opacity:0}100%{opacity:1}}
-#signature h3{font-size:clamp(18px,1.4vw,22px);margin:1.6em 0 .65em;letter-spacing:-.025em}
+.study-heading{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:clamp(20px,2vw,32px) 0 6px}
+#signature h3{font-size:clamp(18px,1.4vw,22px);margin:0;letter-spacing:-.025em}
+.skill-download{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:clamp(15px,1.1vw,17px);font-weight:650;white-space:nowrap}
+.skill-download svg{width:1.23em;color:#db422c;stroke-width:2}
+.skill-download:is(:hover,:focus-visible){color:#bb3723}
+@media(max-width:360px){.study-heading{column-gap:5px}.skill-download{font-size:14px;gap:3px}}
 .studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .studies button{border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding:0;background:#fff}
 .studies img{width:100%;height:auto;display:block}
