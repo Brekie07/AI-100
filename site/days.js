@@ -132,7 +132,7 @@ for (const control of [matrix,toggle]) {
   control.addEventListener('click',() => fold(!matrix.classList.contains('merged')));
 }
 window.addEventListener('keydown',e => {
-  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || (selected?.day === 4 && !document.querySelector("#compass dialog").open) || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
+  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || (selected?.day === 5 && !document.querySelector('dialog[open]')) || (selected?.day === 4 && !document.querySelector("#compass dialog").open) || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
 });
 let selected;
 const narrow = matchMedia('(max-width:760px),(min-width:761px) and (max-width:1000px) and (max-aspect-ratio:9/10)');

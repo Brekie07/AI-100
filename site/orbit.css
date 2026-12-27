@@ -1,0 +1,38 @@
+.orbit-open{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;border-radius:50%;
+  width:calc(var(--dial)*.965);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:zoom-in;
+}
+.reading .orbit-open{display:none}
+.instrument:after{
+  content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--dial)*.875);aspect-ratio:1;
+  border-radius:50%;border:1px solid #ff7551;box-shadow:0 0 9px #ff9a6b98,0 0 30px #ff765558,inset 0 0 20px #ffab724d;
+  opacity:0;transition:opacity .22s;
+}
+.board:has(.orbit-open:is(:hover,:focus-visible)) .instrument:after{opacity:1}
+.board:has(.orbit-open:is(:hover,:focus-visible)) .plate>circle:first-child{stroke:var(--hot)}
+body:has(#orbit[open]){overflow:hidden}
+#orbit{
+  --span:min(99vw,99dvh);position:fixed;inset:0;width:100%;height:100%;margin:0;max-width:none;max-height:none;
+  padding:0;border:0;background:none;overflow:hidden;color:var(--ink);isolation:isolate;touch-action:none;user-select:none;
+}
+#orbit::backdrop{background:transparent}
+#orbit .orbit-paper,#orbit .orbit-night,#orbit .orbit-drawing{position:absolute;inset:0;pointer-events:none}
+.orbit-paper{background:radial-gradient(#85755e29 .7px,transparent .9px) center/15px 15px,var(--paper)}
+.orbit-night{background:linear-gradient(#040d16 0%,#1c2938 18%,#425464 66%,#40515f 78%,#273944 100%)}
+#orbit .orbit-drawing{--dial:calc(var(--span)*.975)}
+#orbit .dial{stroke:#a7a397}
+#orbit .dial .plate,#orbit .dial .ticks,#orbit .dial .planes{transform-origin:0 0}
+#orbit canvas,#orbit video,#orbit .orbit-plan{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;width:var(--span);height:var(--span);pointer-events:none;
+}
+#orbit video{mask-image:radial-gradient(ellipse closest-side,black 90%,transparent 100%);object-fit:contain}
+#orbit.grab{cursor:grab}
+#orbit.grab:active{cursor:grabbing}
+.orbit-tools{position:absolute;top:max(15px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;gap:4px}
+.orbit-tools button{display:grid;place-items:center;background:none;color:inherit;border:0;padding:12px;width:46px;height:46px}
+.orbit-tools svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.65}
+.orbit-tools button:hover{color:var(--hot)}
+.orbit-tools button:focus-visible{outline:2px solid var(--hot);outline-offset:-3px}
+.orbit-tools button:last-child{margin-left:12px}
+@media (prefers-reduced-motion:reduce){.instrument:after{transition:none}}
+

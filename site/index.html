@@ -19,6 +19,10 @@
   <script defer src="home.js"></script>
   <link rel="stylesheet" href="dial.css">
   <script defer src="dial.js"></script>
+  <link rel="stylesheet" href="orbit.css">
+  <script defer src="orbit.js"></script>
+  <link rel="stylesheet" href="five.css">
+  <script defer src="five.js"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -42,9 +46,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="#004" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#005" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="#004"><small>DAY 004</small><strong>从平面到立体</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#005"><small>DAY 005</small><strong>悬空的罗盘</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -77,6 +81,7 @@
           </g>
         </svg>
       </div>
+      <button type="button" class="orbit-open" aria-label="展开罗盘白模" aria-haspopup="dialog" aria-controls="orbit"></button>
       <div class="splinters" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
@@ -192,6 +197,27 @@
         </div>
       </dialog>
     </div>
+    <div id="whiteform" hidden>
+      <header class="five-heading">
+        <h2>悬空的罗盘</h2>
+        <button class="five-run" type="button" aria-haspopup="dialog" aria-controls="orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 21 12 7 21Z"/></svg>从线稿开始</button>
+      </header>
+      <p class="question">只留一个白模，能不能让人同时感到宁静和震撼？</p>
+      <figure class="five-gallery">
+        <button class="five-stage" type="button" aria-haspopup="dialog" aria-label="从线稿开始，展开罗盘白模">
+          <img src="orbit.webp" loading="lazy" alt="悬空的罗盘白模，倾斜的断轴穿过中盘，三条环带在碎裂的外环内交错">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+        <div class="five-strip" role="group" aria-label="查看建模过程">
+          <button type="button" data-alt="绕着圆心卷起的白色盘面和穿插的环带" data-copy="一开始，我想让盘面往里卷，顺着它一直走，外面就变成了里面。做出来一看，还是个漩涡。" aria-pressed="false"><span><img src="five-0.webp" loading="lazy" alt=""></span>初稿</button>
+          <button type="button" data-alt="几组有棱角的结构在中轴周围前后交错" data-copy="后来我把圆盘拆了。几块折面绕着轴拼在一起，从正面看连得上，转过去，中间却空了一截。" aria-pressed="false"><span><img src="five-1.webp" loading="lazy" alt=""></span>中盘</button>
+          <button type="button" data-alt="借用了古希腊神庙檐部结构的外环局部" data-copy="外环太像机械零件了。我去掉斜切线，照着古希腊神庙的檐部重做了一圈，再把它摔碎。" aria-pressed="false"><span><img src="five-2.webp" loading="lazy" alt=""></span>外环</button>
+          <button type="button" data-alt="从正面看向罗盘，外环和中盘几乎叠在一起" data-copy="正对着看，里里外外挤在了一起。我把外圈放平，轴斜一点，再把镜头抬高，刚好能看见环的正面。" aria-pressed="false"><span><img src="five-3.webp" loading="lazy" alt=""></span>机位</button>
+          <button type="button" data-alt="悬空的罗盘白模，倾斜的断轴穿过中盘，三条环带在碎裂的外环内交错" data-copy="最后把外环再往外挪了一点。两圈一快一慢，朝相反的方向转，只有那根断轴留在原地。" aria-pressed="true"><span><img src="orbit.webp" loading="lazy" alt=""></span>定稿</button>
+        </div>
+        <figcaption aria-live="polite">最后把外环再往外挪了一点。两圈一快一慢，朝相反的方向转，只有那根断轴留在原地。</figcaption>
+      </figure>
+    </div>
   </main>
   </div>
   <div class="opening" aria-hidden="true">
@@ -212,5 +238,17 @@
       <button type="button" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
   </dialog>
+<dialog id="orbit" aria-label="罗盘 · 从草稿到白模">
+  <div class="orbit-paper"></div>
+  <div class="orbit-night"></div>
+  <div class="orbit-drawing" aria-hidden="true"></div>
+  <canvas aria-label="第 29 版罗盘白模"></canvas>
+  <video muted loop playsinline preload="none" aria-label="罗盘白模旋转演示" hidden></video>
+  <div class="orbit-tools">
+    <button type="button" class="orbit-restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .45 5"/></svg></button>
+    <button type="button" class="orbit-pause" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg></button>
+    <button type="button" class="orbit-close" aria-label="关闭" title="关闭" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+</dialog>
 </body>
 </html>
