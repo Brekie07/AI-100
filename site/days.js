@@ -36,8 +36,8 @@ for (let i = 0; i < 100; i++) {
   const face = document.createElement('span');
   face.className = 'face';
   if (item) {
-    tile.href = '#' + pad(item.day);
-    tile.setAttribute('aria-controls',item.panel.id);
+    tile.href = item.url || '#' + pad(item.day);
+    if (item.panel) tile.setAttribute('aria-controls',item.panel.id);
     const label = pad(item.day) + ' ' + item.name;
     tile.setAttribute('aria-label',label);
     tile.title = label;
@@ -183,6 +183,7 @@ function moveBoard(before, opening) {
 
 function render(animate = true) {
   const next = works.find(w => location.hash === '#' + pad(w.day));
+  if (next?.url) { location.replace(next.url + (fromIndex ? '?from=archive' : '')); return; }
   if (animate && next === selected) {
     if(!next && location.hash==='#home')window.scrollTo(0,0);
     return;

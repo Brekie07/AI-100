@@ -5,7 +5,7 @@ for (const work of [...catalog].sort((a,b)=>a.day-b.day)) {
   const row = document.createElement('a');
   row.className = 'entry';
   row.id = 'day-'+id;
-  row.href = 'index.html?from=archive#'+id;
+  row.href = work.url ? work.url+'?from=archive' : 'index.html?from=archive#'+id;
   row.innerHTML = '<small>'+id+'</small><span class="sample">'+image(work.day)+'</span><strong>'+work.name+'</strong>';
   row.append(arrow.cloneNode(true));
   list.append(row);

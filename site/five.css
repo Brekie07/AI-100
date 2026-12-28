@@ -5,7 +5,8 @@
 @media(min-width:761px){
  .reading:has(#whiteform:not([hidden])) .board{position:sticky;top:calc(var(--head) + 44px)}
  #days a[href="#004"]::before{inset:-12% -9% -9% -9%}
- #days a[href="#005"]::before{inset:-12% -31% -9% -9%}
+ #days a[href="#005"]::before{inset:-12% -9% -9% -9%}
+ #days a[href="006.html"]::before{inset:-12% -31% -9% -9%}
 }
 #whiteform{min-width:0}
 #whiteform button{font:inherit;background:transparent;color:inherit;padding:0;border:0;margin:0}
@@ -46,3 +47,8 @@ body:has(#five-view[open]){overflow:hidden}
 #five-view .study-image{object-fit:contain;aspect-ratio:auto;width:auto;height:auto;max-width:94vw;max-height:calc(94dvh - 54px)}
 #five-view .study-controls{position:relative}
 
+
+#days a[href="006.html"] .face{border-radius:13%;overflow:hidden;background:#172431}
+#days a[href="006.html"] .face img{object-fit:cover;filter:none}
+#days a[href="006.html"] .face:after{mask:none}
+#days a[href="006.html"].lit .face:after{opacity:.3}

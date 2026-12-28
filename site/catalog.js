@@ -3,14 +3,17 @@ const catalog = [
   {day:2, name:'一天一格', mini:true, panelId:'layout'},
   {day:3, name:'BREEKKK美学', icon:'k.svg', panelId:'signature'},
   {day:4, name:'从平面到立体', icon:'dial-cover.webp', panelId:'compass'},
-  {day:5, name:'悬空的罗盘', icon:'five-icon.webp', panelId:'whiteform'}
+  {day:5, name:'悬空的罗盘', icon:'five-icon.webp', panelId:'whiteform'},
+  {day:6, name:'暮光环庭', icon:'dusk/cover.webp', url:'006.html'}
 ];
 const pad = n => String(n).padStart(3, '0');
 // 封面使用相同的画幅，直接取自作品的视觉元素。
 function image(day){
   const ink='#212120', red='#ff6149';
   let content='';
-  if(day===5){
+  if(day===6){
+    content='<image href="dusk/cover.webp" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
+  }else if(day===5){
     content='<image href="five-icon.webp" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
   }else if(day===4){
     content='<image href="dial-cover.webp" width="300" height="200"/><svg width="135" height="200" overflow="hidden"><image href="dial-line.svg" width="300" height="200"/></svg><path d="M135 0V200" stroke="#fa503a" stroke-width="2.3"/>';

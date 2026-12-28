@@ -85,7 +85,7 @@
     if(n===current)return;
     current=n;
     const item=works[n];
-    sheet.href=pick.href='#'+pad(item.day);
+    sheet.href=pick.href=item.url||'#'+pad(item.day);
     pick.querySelector('small').textContent='DAY '+pad(item.day);
     pick.querySelector('strong').textContent=item.name;
     cover.innerHTML=image(item.day);
