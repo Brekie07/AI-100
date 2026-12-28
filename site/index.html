@@ -14,15 +14,16 @@
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
   <script defer src="work.js"></script>
-  <script defer src="catalog.js?v=006"></script>
-  <script defer src="days.js?v=006"></script>
+  <script defer src="catalog.js?v=20"></script>
+  <script defer src="days.js?v=20"></script>
   <script defer src="home.js?v=006"></script>
   <link rel="stylesheet" href="dial.css">
   <script defer src="dial.js"></script>
-  <link rel="stylesheet" href="orbit.css">
-  <script defer src="orbit.js"></script>
-  <link rel="stylesheet" href="five.css?v=006">
-  <script defer src="five.js"></script>
+  <link rel="stylesheet" href="orbit.css?v=19">
+  <script defer src="orbit.js?v=20"></script>
+  <link rel="stylesheet" href="five.css?v=20">
+  <script defer src="five.js?v=20"></script>
+  <script defer src="tour.js?v=20"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -46,9 +47,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="006.html" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#006" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="006.html"><small>DAY 006</small><strong>暮光环庭</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#006"><small>DAY 006</small><strong>暮光环庭</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -218,6 +219,28 @@
         <figcaption aria-live="polite">最后把外环再往外挪了一点。两圈一快一慢，朝相反的方向转，只有那根断轴留在原地。</figcaption>
       </figure>
     </div>
+  <div id="courtyard" hidden>
+      <header class="five-heading">
+        <h2>暮光环庭</h2>
+        <button class="five-run" type="button" aria-haspopup="dialog" aria-controls="courtyard-tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 21 12 7 21Z"/></svg>重建环庭</button>
+      </header>
+      <p class="question">给罗盘建一座神殿，怎样才能让人第一眼看见的还是罗盘？</p>
+      <figure class="five-gallery">
+        <button class="five-stage" type="button" aria-haspopup="dialog" aria-label="重建环庭，进入自由漫游">
+          <img src="dusk/study-4.webp" loading="lazy" alt="暮色中，青灰石墙在两侧断开，罗盘悬在环庭中央，远处是群山和水面">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+        <div class="five-strip" role="group" aria-label="查看环庭建模过程">
+          <button type="button" data-alt="相对的两排白色柱廊，中间通向天际" data-copy="最早的两排柱廊，怎么看都像一条通往远处的路。可我想让人停下来，看向场地中央。" aria-pressed="false"><span><img src="dusk/study-0.webp" loading="lazy" alt=""></span>初稿</button>
+          <button type="button" data-alt="弧形柱廊和向外倾的高墙围住一片天空" data-copy="我把柱廊弯成一圈，再把墙往外推。站在庭里抬头看，墙越高，露出的天空反而越大。" aria-pressed="false"><span><img src="dusk/study-1.webp" loading="lazy" alt=""></span>围合</button>
+          <button type="button" data-alt="墙上的屋檐转过直角，横向延伸的柱子嵌进墙里" data-copy="我试着把一段柱廊横过来。远看，檐线还接得上。走近才发现，有几根柱子撑在了墙上。" aria-pressed="false"><span><img src="dusk/study-2.webp" loading="lazy" alt=""></span>回折</button>
+          <button type="button" data-alt="从破损的环庭底部仰望高悬的罗盘白模" data-copy="罗盘的外环已经碎了，我也拆掉了一段庭墙。光进来了，可站在底下，只看得见罗盘的背面。" aria-pressed="false"><span><img src="dusk/study-3.webp" loading="lazy" alt=""></span>断裂</button>
+          <button type="button" data-alt="暮色中，青灰石墙在两侧断开，罗盘悬在环庭中央，远处是群山和水面" data-copy="绕了一圈再回头，我更喜欢这个角度。镜头稍微抬高，再往前推一点，刚好能看到罗盘的正面和身后的远山。" aria-pressed="true"><span><img src="dusk/study-4.webp" loading="lazy" alt=""></span>定稿</button>
+        </div>
+        <figcaption aria-live="polite">绕了一圈再回头，我更喜欢这个角度。镜头稍微抬高，再往前推一点，刚好能看到罗盘的正面和身后的远山。</figcaption>
+        <div class="tour-links"><button type="button" aria-haspopup="dialog" aria-controls="courtyard-tour">直接漫游 ↗</button><a href="dusk/movie.mp4" target="_blank" rel="noopener">观看成片 ↗</a></div>
+      </figure>
+    </div>
   </main>
   </div>
   <div class="opening" aria-hidden="true">
@@ -249,6 +272,10 @@
     <button type="button" class="orbit-pause" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg></button>
     <button type="button" class="orbit-close" aria-label="关闭" title="关闭" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
   </div>
+</dialog>
+<dialog id="courtyard-tour" aria-label="暮光环庭 · 自由漫游">
+  <button type="button" aria-label="返回作品" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div role="status">正在载入环庭…</div>
 </dialog>
 </body>
 </html>

@@ -36,3 +36,45 @@ body:has(#orbit[open]){overflow:hidden}
 .orbit-tools button:last-child{margin-left:12px}
 @media (prefers-reduced-motion:reduce){.instrument:after{transition:none}}
 
+
+#orbit .relic{
+ position:absolute;z-index:2;top:calc(50% + var(--span)*.228);left:calc(50% - min(37.5vw,60vh));
+ width:clamp(88px,min(14.5vw,20vh),270px);aspect-ratio:1;margin:0;padding:0;
+ border:0;background:none;cursor:pointer;transform:translate(-50%,-50%);
+ color:white;animation:drift-in 1.24s both;outline-offset:3px
+}
+#orbit .relic-1{left:calc(50% + min(37.5vw,60vh));top:calc(50% + var(--span)*.289);width:clamp(85px,min(13vw,17vh),210px);animation-delay:.24s}
+#orbit .relic canvas{width:100%;height:100%;inset:0;translate:0;opacity:.86;
+ animation:aloft 6s ease-in-out infinite;transition:scale .35s,filter .31s,opacity .28s;
+ filter:drop-shadow(0 4px 10px #08172835)}
+#orbit .relic-1 canvas{animation-delay:-2.4s}
+#orbit.still .relic canvas{animation-play-state:paused}
+
+#orbit .relic:is(:hover,:focus-visible) canvas,#orbit.summoning .relic canvas{opacity:1;scale:1.08;
+ filter:brightness(1.26) drop-shadow(0 0 2px #ff9150) drop-shadow(0 0 10px #ff814b) drop-shadow(0 0 25px #ff83588a)}
+#orbit.summoning .relic{pointer-events:none;animation:none}
+#orbit.summoning .orbit-tools button:not(.orbit-close){visibility:hidden}
+#orbit .orbit-tools{z-index:6}
+#orbit.walking .orbit-tools{display:none}
+.temple-status{position:absolute;z-index:5;left:50%;bottom:4%;translate:-50%;font:15px var(--sans);text-align:center;white-space:nowrap;color:#fff;text-shadow:0 1px 5px #182433}
+.temple-status a{color:#ffc5a1}
+.temple-scene{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:1;display:block}
+#orbit.building{cursor:default}
+#orbit.walking .temple-scene{pointer-events:auto;z-index:7}
+@keyframes drift-in{from{opacity:0;scale:.69;rotate:-16deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes aloft{0%,100%{transform:translateY(-4%)}50%{transform:translateY(4%)}}
+@media(max-aspect-ratio: 6/5){
+ #orbit .relic{top:calc(50% + 26vw);left:15%}
+ #orbit .relic-1{top:calc(50% + 32vw);left:85%}
+}
+@media(max-aspect-ratio: 4/5){
+ #orbit .relic{top:calc(50% + min(44vw,27vh));left:20%;width:25vw}
+ #orbit .relic-1{top:calc(50% + min(56vw,34vh));left:80%;width:23vw}
+}
+
+@media(prefers-reduced-motion:reduce){#orbit .relic,#orbit .relic canvas{animation:none;transition:none}}
+#orbit.summoning .relic{transition:none}
+
+#orbit .temple-scene{background:#233244}
+#orbit.building .relic{z-index:3}
+#orbit.walking .relic{visibility:hidden}

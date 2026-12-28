@@ -357,7 +357,229 @@ function measure(){
   if(slow){px=Math.min(870,Math.ceil(width*1.1));return}
   px=Math.min(1550,Math.ceil(width*Math.max(1.55,devicePixelRatio)))
 }
+// Two broken orders. Cut faces are irregular fan rings, profiles in local stone units.
+function carvings(buttons) {
+ let seed=73
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647-.5)
+ const pi=Math.PI,turn=(a,b,t)=>[a*Math.cos(t)-b*Math.sin(t),b*Math.cos(t)+a*Math.sin(t)]
+ const sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+ let data=[]
+ function tri(a,b,c,tint=1){
+   let n=cross(sub(b,a),sub(c,a)),r=Math.hypot(...n)
+   if(r<.000001)return
+   n=n.map(x=>x/r)
+   for(let v of [a,b,c])data.push(...v,...n,tint)
+ }
+ function strip(a,b,tint){
+   for(let i=0;i<a.length;i++){
+     let j=(i+1)%a.length
+     tri(a[i],a[j],b[i],tint);tri(b[i],a[j],b[j],tint)
+   }
+ }
+ function seal(row,ctr,tint){for(let i=0;i<row.length;i++)tri(row[i],row[(i+1)%row.length],ctr,tint)}
+ const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(2*pi*i/n,i))
+ function box(x,y,z,w,h,d,tint=1,broken=false){
+   const outline=[[-1,-1],[1,-1],[1,1],[-1,1]]
+   const rows=[[-1,.95],[-.83,1],[.83,1],[1,.95]].map(([a,b])=>outline.map(([u,v])=>[x+u*w*b+(broken&&u>0?.10*rnd()+.09*v:0),y+a*h,z+v*d*b]))
+   rows.slice(1).forEach((row,i)=>strip(rows[i],row,tint))
+   for(let r of [rows[0],rows[3]])seal(r,[x,r[0][1],z],tint)
+ }
+ function stone(x,y,z,s){
+   const row=ring(7,t=>[x+s*Math.cos(t)*(1+.6*rnd()),y+s*rnd()*.6,z+s*Math.sin(t)])
+   for(let k of [-1,1])seal(row,[x+.5*s*rnd(),y+k*s*(.7+rnd()),z+s*rnd()],.85)
+ }
+ function column(){
+   let prev
+   for(let [h,r,g,c] of [[0,.337,1,.84],[.28,.337,1,.94],[.318,.332,.5,.83],[.34,.334,0,.71],[.35,.369,0,.9],[.373,.371,0,1],[.38,.34,0,.6],[.398,.34,0,.7],[.406,.37,0,.95],[.426,.37,0,1],[.44,.35,0,.7],[.48,.421,0,.9],[.544,.456,0,1],[.57,.457,0,.84]]){
+     let row=ring(180,(a,i)=>{
+       let v=r-.026*g*Math.sin(pi*(i%10)/10)
+       return [v*Math.cos(a),h||(-.49+.146*Math.cos(a+.3)+.033*Math.cos(5*a)+rnd()*.078),v*Math.sin(a)]
+     })
+     if(prev)strip(prev,row,c)
+     else{
+       let edge=row
+       for(let i=1;i<7;i++){
+         let inner=row.map(([x,y,z])=>[x*(1-i/7)+rnd()*.038,y+.132*i/7+.10*rnd(),z*(1-i/7)+rnd()*.035])
+         strip(edge,inner,.78);edge=inner
+       }
+       seal(edge,[0,-.45,0],.8)
+     }
+     prev=row
+   }
+   box(0,.622,0,.456,.061,.458,.96,true)
+   box(0,.703,0,.489,.025,.498,1,true)
+   for(let i=0;i<9;i++)stone(.53*rnd(),-.66+rnd()*.32,.28*rnd(),.009+.043*(rnd()+.5))
+ }
+ function cornice(){
+   for(let [y,h,d,w,t] of [[-.33,.046,.29,.61,.91],[-.263,.018,.265,.63,.73],[-.13,.12,.228,.59,.85],[.01,.026,.27,.63,.86],[.162,.022,.302,.66,.62],[.206,.028,.335,.68,.81],[.30,.07,.38,.688,1],[.383,.02,.40,.69,1]]){
+     box(0,y,0,w,h,d,t,true)
+   }
+   for(let k=-4;k<=4;k++)box(k*.14,.088,0,.046,.06,.307,.93)
+   box(0,.082,0,.6,.069,.19,.6)
+   for(let a of [-1,1]){
+     let end=ring(55,t=>{
+       let u=Math.cos(t),v=Math.sin(t),r=Math.max(Math.abs(u),Math.abs(v))
+       return [a*(.64+.09*v+.16*rnd()),.397*u/r,.32*v/r]
+     })
+     for(let k=1;k<=6;k++){
+       let mid=end.map(([x,y,z])=>[x+a*rnd()*.1,y*(1-k/7)+rnd()*.044,z*(1-k/7)+rnd()*.052])
+       strip(end,mid,.85);end=mid
+     }
+     seal(end,[a*.67,0,0],.87)
+   }
+   for(let i=0;i<7;i++)stone(-.55+rnd()*.33,-.51+rnd()*.24,.28*rnd(),.01+.061*(rnd()+.5))
+ }
+ return buttons.map((btn,i)=>{
+ const surface=btn.querySelector('canvas')
+ const gl=surface.getContext('webgl2',{antialias:true,alpha:true})
+ if(!gl)return ()=>{}
+ let prog=gl.createProgram()
+ for(let [type,src] of [[gl.VERTEX_SHADER,`
+ layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in float value;
+ out vec3 N;out float tint;
+ uniform mat3 orient;
+ void main(){N=orient*n;tint=value;vec3 v=orient*p;gl_Position=vec4(v.xy,-v.z*.6,1.);}
+ `],[gl.FRAGMENT_SHADER,`
+ in vec3 N;in float tint;out vec4 result;
+ void main(){
+ vec3 n=normalize(N);if(n.z<0.)n=-n;
+ float k=max(0.,dot(n,normalize(vec3(.7,1.,.45))));
+ float r=max(0.,dot(n,normalize(vec3(-1.,.46,-.2))));
+ float l=(.38+.41*k+.48*r+.2*n.y+.16*n.z)*tint;
+ result=vec4(l*vec3(.93,.955,1.)+vec3(.06,.031,0.)*k,1.);
+ }`]]){
+  let sh=gl.createShader(type);gl.shaderSource(sh,'#version 300 es\nprecision highp float;\n'+src)
+  gl.compileShader(sh);gl.attachShader(prog,sh)
+ }
+ gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST)
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+ ;[3,3,1].forEach((size,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,gl.FLOAT,false,28,i*12)})
+ const matrix=gl.getUniformLocation(prog,'orient')
+   data=[];i?cornice():column()
+   const buf=new Float32Array(data)
+   gl.bufferData(gl.ARRAY_BUFFER,buf,gl.STATIC_DRAW)
+   return phase=>{
+    const m=[[1,0,0],[0,1,0],[0,0,1]].flatMap(([x,y,z])=>{
+     ;[x,z]=turn(x,z,(i?-.49:.38)+.16*Math.sin(phase))
+     ;[y,z]=turn(y,z,(i?.32:-.24)+.105*Math.cos(phase))
+     ;[x,y]=turn(x,y,(i?.37:-.41)+.08*Math.sin(phase*.8))
+     return [x,y,z]
+    })
+    gl.uniformMatrix3fv(matrix,false,m)
+
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,buf.length/7)
+
+   }
+ })
+}
+// Keep the viewer open while the court streams. The child only takes input after its final pose.
+let portal,immersed=false,stoneDraw,rocksOn=false,stoneFrame=0,stoneTime=0,timeout,trigger
+const fragments=['柱头','檐石'].map((name,j)=>{
+ const el=document.createElement('button')
+ el.type='button';el.className='relic relic-'+j;el.hidden=true
+ el.setAttribute('aria-label',name+'碎片，进入暮光环庭')
+ el.innerHTML='<canvas width="420" height="420" aria-hidden="true"></canvas>'
+ el.onclick=()=>summon(el)
+ dialog.insertBefore(el,get('.orbit-tools'))
+ return el
+})
+const notice=document.createElement('div')
+notice.className='temple-status';notice.setAttribute('role','status');notice.hidden=true
+dialog.append(notice)
+function drift(now){
+ stoneFrame=0
+ if(!rocksOn||!dialog.open||immersed)return
+ if(!stoneTime||now-stoneTime>64){
+    stoneTime=now
+    stoneDraw.forEach((draw,j)=>draw((paused?0:time*.61)+j*1.91))
+ }
+ if(!paused)stoneFrame=requestAnimationFrame(drift)
+}
+function showRuins(on){
+ if(rocksOn!==on){
+   rocksOn=on
+   for(const btn of fragments)btn.hidden=!on
+   if(on){
+     if(fallback){
+       notice.innerHTML='<a href="dusk/movie.mp4">观看暮光环庭 ↗</a>';notice.hidden=false
+       fragments.forEach(btn=>btn.hidden=true);return
+     }
+     stoneDraw??=carvings(fragments)
+   }
+   stoneTime=0
+ }
+ if(!on)notice.hidden=true
+ dialog.classList.toggle('still',paused)
+ if(on&&stoneDraw&&!immersed&&!stoneFrame&&!document.hidden&&(!paused||!stoneTime))stoneFrame=requestAnimationFrame(drift)
+}
+function summon(btn){
+ if(portal||!dialog.open)return
+ if(fallback){location.assign('walk.html');return}
+ drag=null;trigger=btn
+ portal=document.createElement('iframe')
+ portal.className='temple-scene'
+ portal.title='暮光环庭 · 重建与自由漫游'
+ portal.tabIndex=-1
+ portal.src='walk.html?assemble'
+ dialog.append(portal)
+ dialog.classList.add('summoning')
+ notice.textContent='正在载入环庭…';notice.hidden=false
+ timeout=setTimeout(unavailable,45000)
+}
+function depart(){
+ clearTimeout(timeout)
+ portal?.remove();portal=null;immersed=false;notice.hidden=true
+ dialog.classList.remove('summoning','building','walking')
+ canvas.style.transform='';video.style.scale=''
+ for(const btn of fragments)btn.style.cssText=''
+}
+function backToOrbit(){
+ if(!portal)return
+ depart();measure();last=0;stoneTime=0;paint();schedule()
+ trigger?.focus({preventScroll:true})
+}
+function unavailable(){
+ if(!portal)return
+ backToOrbit()
+ notice.innerHTML='加载未完成，点击碎块重试，或<a href="dusk/movie.mp4">观看成片 ↗</a>'
+ notice.hidden=false
+}
+window.addEventListener('temple-fail',e=>{if(e.detail===portal?.contentWindow)unavailable()})
+window.addEventListener('temple-leave',backToOrbit)
+window.addEventListener('temple-replay',()=>{
+ if(portal){dialog.classList.remove('walking');dialog.classList.add('building')}
+})
+window.addEventListener('temple-frame',e=>{
+ if(!portal||portal.contentWindow!==e.detail.source)return
+ const u=e.detail.u
+ clearTimeout(timeout)
+ notice.hidden=true
+ dialog.classList.add('building')
+ const mix=immersed?1:ease(u,.002,.046)
+ if(!immersed){
+   portal.style.opacity=mix?1:0
+   portal.style.maskImage=mix===1?'none':'radial-gradient(circle closest-corner at 50% 55%, black '+(mix*131-8)+'%,transparent '+(mix*131)+'%)'
+   fragments.forEach((b,j)=>{
+     const k=ease(u,0,.091)
+     b.style.translate=((j?1:-1)*k*12)+'vw '+((j?1:.72)*k*16)+'vh'
+     b.style.scale=1+.55*k;b.style.rotate=(j?-1:1)*k*39+'deg'
+     b.style.opacity=1-ease(u,.004,.077)
+   })
+ }
+ if(mix===1){
+   fragments.forEach(b=>b.style.opacity=0)
+ }
+ if(mix===1&&!immersed){
+   immersed=true;video.pause();cancelAnimationFrame(raf);raf=0
+ }
+ if(u===1){
+   dialog.classList.add('walking');portal.tabIndex=0
+   portal.contentWindow.focus()
+   portal.contentDocument.querySelector('canvas').focus({preventScroll:true})
+ }
+})
 function start(first){
+  depart()
   cancelAnimationFrame(raf);raf=0;last=0
   measure()
   time=reduced.matches?spin:(first?0:.74)
@@ -373,6 +595,7 @@ function paint(){
   const t=time,move=ease(t,0,.74),assemble=ease(t,2.62,4.08),lift=ease(t,4.52,6.06)
   const shade=ease(t,4.61,5.88)
   const visible=t>=spin
+  showRuins(visible&&ready)
   const opacity=ease(t,0,.37)
   paper.style.opacity=opacity
   night.style.opacity=shade
@@ -401,16 +624,16 @@ function paint(){
     plan.style.transform='perspective(1200px) rotateX('+(lift*58)+'deg) rotate('+((1-assemble)*19)+'deg) scale('+(1.12-.12*assemble)+')'
     video.style.opacity=shade
     video.style.transform='perspective(1200px) rotateX('+(-32*(1-lift))+'deg) scale('+(.78+.22*lift)+')'
-    if(visible&&!paused&&dialog.open&&!document.hidden&&video.paused)video.play().catch(()=>{})
+    if(!immersed&&visible&&!paused&&dialog.open&&!document.hidden&&video.paused)video.play().catch(()=>{})
     if(!visible||paused)video.pause()
   }
 }
 function schedule(){
-  if(!raf&&!paused&&dialog.open&&!document.hidden&&(!fallback||time<spin)&& (ready||time<2.5)&&(inkReady||time<.64))raf=requestAnimationFrame(frame)
+  if(!immersed&&!raf&&!paused&&dialog.open&&!document.hidden&&(!fallback||time<spin)&& (ready||time<2.5)&&(inkReady||time<.64))raf=requestAnimationFrame(frame)
 }
 function frame(now){
   raf=0
-  if(paused||!dialog.open)return
+  if(immersed||paused||!dialog.open)return
   if(last){
     const delta=Math.max(0,now-last)
     if(render&&!slow&&time>2.72&&delta>50&&++stalls>5){slow=true;measure()}
@@ -449,22 +672,23 @@ get('.orbit-close').onclick=()=>dialog.close()
 get('.orbit-restart').onclick=()=>start(false)
 pause.onclick=toggle
 dialog.addEventListener('keydown',e=>{
+  if(portal)return
   if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}
 })
 dialog.addEventListener('close',()=>{
   if(dialog.open)return
-  cancelAnimationFrame(raf);raf=0;video.pause();drag=null
+  depart();showRuins(false);cancelAnimationFrame(raf);raf=0;video.pause();drag=null
 })
 window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close()})
-window.addEventListener('resize',()=>{if(dialog.open){measure();paint()}})
+window.addEventListener('resize',()=>{if(dialog.open&&!immersed){measure();paint()}})
 document.addEventListener('visibilitychange',()=>{
   if(!dialog.open)return
   last=0
   if(document.hidden){cancelAnimationFrame(raf);raf=0;video.pause()}
-  else {paint();schedule()}
+  else if(!immersed){paint();schedule()}
 })
 dialog.addEventListener('pointerdown',e=>{
-  if(!dialog.classList.contains('grab')||e.target.closest('button')||e.button!==0||!e.isPrimary)return
+  if(portal||!dialog.classList.contains('grab')||e.target.closest('button,a')||e.button!==0||!e.isPrimary)return
   drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId};dialog.setPointerCapture(e.pointerId)
 })
 dialog.addEventListener('pointermove',e=>{

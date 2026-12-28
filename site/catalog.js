@@ -4,7 +4,7 @@ const catalog = [
   {day:3, name:'BREEKKK美学', icon:'k.svg', panelId:'signature'},
   {day:4, name:'从平面到立体', icon:'dial-cover.webp', panelId:'compass'},
   {day:5, name:'悬空的罗盘', icon:'five-icon.webp', panelId:'whiteform'},
-  {day:6, name:'暮光环庭', icon:'dusk/cover.webp', url:'006.html'}
+  {day:6, name:'暮光环庭', icon:'dusk/cover.webp', panelId:'courtyard'}
 ];
 const pad = n => String(n).padStart(3, '0');
 // 封面使用相同的画幅，直接取自作品的视觉元素。

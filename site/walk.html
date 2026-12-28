@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>暮光环庭 · AI 百日计划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#222220;font:16px/1.6 "Microsoft Yahei UI",sans-serif}main{max-width:2600px;width:95%;margin:auto}header,nav,footer,h1,.keys{display:flex;align-items:center;gap:20px}header,footer{justify-content:space-between;padding:14px 0;border-bottom:1px solid #aba9a3}h1{margin:0;font-size:23px;letter-spacing:-.03em}b,output{color:#b23d22;font:600 16px Consolas,monospace;letter-spacing:0}nav{gap:0;border:1px solid}button,a{background:none;color:inherit;border:0;text-decoration:none;cursor:pointer;font:inherit;padding:4px 0;white-space:nowrap}button:hover,a:hover{color:#bc4228}nav button{padding:5px 16px}button[aria-pressed=true]{background:#242421;color:#fff}figure{position:relative;background:#242b36 url(dusk/near.webp) center/cover;margin:12px auto 0;aspect-ratio:2560/1292;max-height:calc(100svh - 160px);max-width:100%;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}#waiting{position:absolute;inset:0;display:grid;place-items:center;background:#11162077;color:white}#waiting span{font-size:15px;border-bottom:1px solid;padding:7px 0}footer{font-size:15px;flex-wrap:wrap;gap:15px}output{font-size:15px}.keys{margin-right:auto;gap:14px;color:#484845;font-size:14px}kbd{font:600 14px Consolas,monospace}#mobile,[hidden]{display:none!important}
+.wide figure,figure:fullscreen{position:fixed;inset:0;width:100%;height:100%;max-height:none;margin:0;z-index:5}
+@media(max-width:1050px){.keys{order:3;width:100%;flex-wrap:wrap;gap:5px 16px}figure{max-height:calc(100svh - 192px)}footer{gap:10px}output{margin-right:auto}}
+@media(max-width:650px){header{flex-wrap:wrap;gap:8px}h1{font-size:18px;gap:10px}b,output,body,footer{font-size:14px}nav button{padding:3px 9px}figure{width:100%;aspect-ratio:auto;height:min(60svh,97vw)}#pos{width:100%}}
+@media(pointer:coarse){.keys{display:none}#mobile{display:block!important;width:100%;font-size:14px}}
+#return{font-size:16px;letter-spacing:0;font-weight:600} @media(max-width:650px){h1{gap:14px}#return{font-size:14px}}@media(max-height:520px) and (orientation:landscape){figure{height:76svh;max-height:none;width:100%}}
+body.inside{overflow:hidden;color:white;background:#16202b}
+.inside main{width:100%;max-width:none}
+.inside figure{position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;background:none}
+.inside header,.inside footer{position:fixed;left:0;right:0;z-index:3;border:none;padding:20px 3vw;background:linear-gradient(#0b142b90,transparent);opacity:0;visibility:hidden;transition:opacity .75s}
+.inside.arrived header,.inside.arrived footer{opacity:1;visibility:visible}
+.inside header{top:0}
+.inside footer{bottom:0;background:linear-gradient(transparent,#07101cce)}
+.inside h1{font-size:0}.inside b,.inside footer a{display:none}
+.inside nav{border-color:#fff6}.inside nav button[aria-pressed=true]{background:#fff2}
+.inside .keys,.inside output{color:#f2ede4}
+.inside a:hover,.inside button:hover{color:#ffad80}
+@media(max-width:700px){.inside header,.inside footer{padding:14px 4vw}.inside #pos{display:none}.inside header{gap:5px}.inside footer{justify-content:flex-start;gap:6px 18px}.inside #mobile{opacity:.8}.inside #return{font-size:14px}}</style><main><header><h1><a id="return" href="/#home">← AI 百日计划</a><b>006</b>暮光环庭</h1><nav><button id="free" aria-pressed="true">自由漫游</button><button id="orbit" aria-pressed="false">绕看罗盘</button></nav></header>
+<figure><canvas tabindex="0" aria-label="环庭实时三维场景"></canvas><div id="waiting"><span>正在载入环庭与罗盘…</span></div></figure>
+<footer><output id="pos"></output><div class="keys"><span>左键拖动转向</span><span><kbd>WASD</kbd> 移动</span><span><kbd>Q / E</kbd> 下降 / 上升</span><span><kbd>Shift</kbd> 加速</span><span><kbd>R</kbd> 复位</span></div>
+<button id="pause" title="空格键暂停或继续">暂停</button><button id="reset">复位</button><button id="full">全屏</button><a href="dusk/movie.mp4" target="_blank">48 帧成片 ↗</a><span id="mobile">左侧滑动移动，右侧滑动转向</span></footer></main><script>if(new URLSearchParams(location.search).get('from')==='archive'){let a=document.querySelector('#return');a.href='/archive.html#day-006';a.textContent='← 作品索引'}</script><script src="dusk/walk.js?v=20"></script></html>
