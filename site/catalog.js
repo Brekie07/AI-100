@@ -4,14 +4,17 @@ const catalog = [
   {day:3, name:'BREEKKK美学', icon:'k.svg', panelId:'signature'},
   {day:4, name:'从平面到立体', icon:'dial-cover.webp', panelId:'compass'},
   {day:5, name:'悬空的罗盘', icon:'five-icon.webp', panelId:'whiteform'},
-  {day:6, name:'暮光环庭', icon:'dusk/cover.webp', panelId:'courtyard'}
+  {day:6, name:'暮光环庭', icon:'dusk/cover.webp', panelId:'courtyard'},
+  {day:7, name:'五只企鹅', icon:'penguins/cover.jpg', panelId:'penguins'}
 ];
 const pad = n => String(n).padStart(3, '0');
 // 封面使用相同的画幅，直接取自作品的视觉元素。
 function image(day){
   const ink='#212120', red='#ff6149';
   let content='';
-  if(day===6){
+  if(day===7){
+    content='<image href="penguins/cover.jpg" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
+  }else if(day===6){
     content='<image href="dusk/cover.webp" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
   }else if(day===5){
     content='<image href="five-icon.webp" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';

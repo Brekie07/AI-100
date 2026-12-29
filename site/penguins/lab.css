@@ -1,0 +1,97 @@
+#days a[href="#007"] .face{border-radius:13%;overflow:hidden;background:#273847}
+#days a[href="#007"] .face img{object-fit:cover;filter:none}
+#days a[href="#007"] .face:after{mask:none}
+#days a[href="#007"].lit .face:after{opacity:.3}
+@media(min-width:761px){
+ .reading:has(#penguins:not([hidden])) .board{position:sticky;top:calc(var(--head) + 44px)}
+ #days a[href="#006"]::before{inset:-12% -9% -9% -9%}
+ #days a[href="#007"]::before{inset:-12% -31% -9% -9%}
+}
+#penguins{min-width:0;--accent:#c93921}
+#penguins button{font:inherit;color:inherit;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;gap:.44em;min-height:38px}
+#penguins button:hover,#penguins a:hover,#pg-setup summary:hover{color:var(--accent)}
+#penguins svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor}
+#penguins #pg-origin{font-size:15px;font-weight:600}
+#pg-origin img{height:39px}
+#pg-slot{margin-top:16px}
+.pg-row,#pg-groups,#pg-nav{display:flex;align-items:center}
+.pg-row{justify-content:space-between;gap:8px;margin-bottom:10px}
+#pg-groups{gap:clamp(19px,2vw,34px);font-size:clamp(16px,1.16vw,18px);font-weight:650}
+#pg-groups button{position:relative}
+#pg-groups button[aria-pressed=true]{color:var(--accent)}
+#pg-groups button[aria-pressed=true]:after{position:absolute;content:"";height:3px;background:var(--hot);inset:auto 0 0}
+#penguins #pg-expand{font-size:15px}
+.pg-stage{--bar:47px;--label:68px;position:relative;height:clamp(360px,min(49svh,33vw),565px);border-radius:8px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 68%,#4c6274,#2a3a4b 64%,#192432);color:#fff;user-select:none;font-variant-numeric:tabular-nums}
+#pg-models,#pg-labels{display:flex;position:absolute;inset:0 0 var(--bar)}
+#pg-models>div,#pg-labels>div{position:relative;flex:1;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#pg-models>div+div{border-left:1px solid #fff2}
+#pg-models>div{margin-bottom:var(--label);padding-top:5px}
+#pg-models>div:before{content:"";position:absolute;bottom:var(--ground,3.25%);transform:translateY(50%);width:70%;height:7%;background:radial-gradient(ellipse,#0e1728aa,transparent 68%);opacity:var(--shadow,1)}
+#pg-models img{position:absolute;width:100%;height:100%;object-fit:contain;z-index:1}
+#pg-models span{position:relative;color:#dce8f3;font-size:13px}
+#pg-labels{top:auto;height:var(--label);padding-bottom:6px;pointer-events:none}
+#pg-labels strong{font-size:clamp(18px,1.36vw,23px);letter-spacing:.015em}
+#pg-labels small{font-size:14px;margin-top:2px;color:#d0ddea}
+.pg-stage canvas[hidden]{display:none}
+.pg-stage canvas{position:absolute;inset:0;width:100%;height:calc(100% - var(--bar) - var(--label));cursor:grab;touch-action:none;display:block}
+.pg-stage canvas:active{cursor:grabbing}
+.pg-stage canvas:focus-visible,.pg-stage button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#pg-nav{position:absolute;bottom:0;inset-inline:0;height:var(--bar);padding:0 12px;background:#08132060;border-top:1px solid #ffffff25;gap:2px;font-size:14px}
+#pg-help{margin:0 auto 0 6px;color:#d2dce5;letter-spacing:.04em}
+#pg-nav button{min-width:40px;min-height:38px;padding:0 9px;border-radius:5px}
+#pg-nav button:hover{background:#ffffff21;color:#fff}
+#pg-nav button:disabled{opacity:.35;cursor:default}
+#pg-nav button[data-zoom]{font-size:22px}
+.pg-spacer{margin:0 7px;border-left:1px solid #fff4;height:15px}
+#pg-note{margin:14px 0 6px;font-size:clamp(17px,1.24vw,20px);line-height:1.72;color:#33312f}
+#pg-constants span:before{content:'·';padding:0 1em}
+#pg-constants{font-size:14px;color:#646460;line-height:1.65}
+#pg-setup{margin-top:18px;padding:14px 0;border-top:1px solid var(--rule);font-size:16px}
+#pg-setup summary{cursor:pointer;font-weight:600;width:fit-content}
+#pg-setup p{margin:10px 0;color:#474441;line-height:1.75}
+#pg-setup a,#pg-photo a{font-size:15px;font-weight:600}
+#penguins dialog{padding:0;border:none;color:var(--ink);background:var(--paper);border-radius:10px}
+#penguins dialog::backdrop{background:#091018cc}
+body:has(#penguins dialog[open]){overflow:hidden}
+#penguins #pg-full{width:min(96vw,1540px);max-width:none;max-height:98dvh;padding:10px 24px 18px}
+#pg-full .pg-stage{height:calc(95dvh - 200px);min-height:250px}
+#pg-full #pg-note{font-size:16px}
+#penguins #pg-photo{padding:18px;text-align:center}
+#pg-photo img{width:min(70vw,53dvh,500px);display:block;margin:10px auto}
+#pg-photo button{position:absolute;top:4px;right:6px;width:40px;font-size:28px}
+@media(max-width:990px){
+ #pg-nav{justify-content:space-between;padding:0 6px}
+ #pg-nav button{min-width:34px;padding:0 5px}
+ #pg-help{font-size:12px}
+ #pg-labels small{font-size:12px}
+ .pg-spacer{margin:0 2px}
+}
+@media(max-width:760px),(max-width:1000px) and (max-aspect-ratio:9/10){
+ #penguins .question,#pg-note{font-size:16px}
+ #pg-slot{margin-top:10px}
+ #pg-groups{gap:18px;font-size:15px}
+ #penguins #pg-expand,#penguins #pg-origin{font-size:14px}
+ #pg-origin img{height:32px}
+ .pg-stage{height:clamp(300px,89vw,445px);--label:65px;--bar:44px}
+ #pg-nav{position:absolute;justify-content:space-around}
+ #pg-help{display:none}
+ .pg-stage.three{height:clamp(262px,74vw,382px)}
+ .three #pg-labels small{line-height:1.35}
+ .three #pg-labels small span{display:block;height:0;overflow:hidden}
+ #pg-constants{display:flex;flex-wrap:wrap;column-gap:1em}
+ #pg-constants span{white-space:nowrap}
+ #pg-constants span:before{display:none}
+ #pg-labels strong{font-size:16px}
+ #pg-labels small{font-size:12px}
+ #pg-constants{font-size:13px}
+ #penguins #pg-full{padding:6px 10px 14px;width:100vw}
+ #pg-full .pg-stage{height:calc(95dvh - 222px)}
+ #pg-full .pg-stage.three{height:min(110vw,calc(95dvh - 222px))}
+ #pg-full #pg-note{font-size:15px}
+ #pg-note{margin-top:10px}
+}
+@media(max-width:370px){#pg-origin img{display:none}#pg-groups{gap:13px}#pg-labels small{font-size:11px}}
+@media(max-height:520px) and (orientation:landscape){#pg-full .pg-stage{height:calc(96dvh - 68px);--label:54px;--bar:40px}}
+#penguins .pg-stage.still{--bar:0px;--shadow:0}
+#penguins .pg-stage.still #pg-nav{display:none}
+#penguins .pg-stage.still #pg-models>div:before{display:none}

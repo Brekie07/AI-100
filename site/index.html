@@ -14,8 +14,8 @@
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
   <script defer src="work.js"></script>
-  <script defer src="catalog.js?v=20"></script>
-  <script defer src="days.js?v=20"></script>
+  <script defer src="catalog.js?v=007"></script>
+  <script defer src="days.js?v=007"></script>
   <script defer src="home.js?v=006"></script>
   <link rel="stylesheet" href="dial.css">
   <script defer src="dial.js"></script>
@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="five.css?v=20">
   <script defer src="five.js?v=20"></script>
   <script defer src="tour.js?v=20"></script>
+  <link rel="stylesheet" href="penguins/lab.css">
+  <script defer src="penguins/lab.js"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -47,9 +49,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="#006" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#007" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="#006"><small>DAY 006</small><strong>暮光环庭</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#007"><small>DAY 007</small><strong>五只企鹅</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -240,6 +242,50 @@
         <figcaption aria-live="polite">绕了一圈再回头，我更喜欢这个角度。镜头稍微抬高，再往前推一点，刚好能看到罗盘的正面和身后的远山。</figcaption>
         <div class="tour-links"><button type="button" aria-haspopup="dialog" aria-controls="courtyard-tour">直接漫游 ↗</button><a href="dusk/movie.mp4" target="_blank" rel="noopener">观看成片 ↗</a></div>
       </figure>
+    </div>
+    <div id="penguins" hidden>
+      <header class="five-heading">
+        <h2>一张图，五只企鹅</h2>
+        <button id="pg-origin" type="button" aria-haspopup="dialog"><img src="penguins/source.png" loading="lazy" alt="">看原图 ↗</button>
+      </header>
+      <p class="question">今天在笔记本上装好 PyTorch 和 ComfyUI，跑通了混元 3D Mini。我用同一张企鹅正面图生成了五个白模，每次只改一个参数。</p>
+      <div id="pg-slot">
+        <div id="pg-lab">
+          <div class="pg-row">
+            <div id="pg-groups" role="group" aria-label="比较参数">
+              <button aria-pressed="true">步数</button><button aria-pressed="false">几何分辨率</button><button aria-pressed="false">种子</button>
+            </div>
+            <button id="pg-expand" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg><span>放大</span></button>
+          </div>
+          <div class="pg-stage">
+            <div id="pg-models"></div>
+            <canvas tabindex="0" aria-label="联动三维白模。拖动或用方向键旋转，滚轮或加减键缩放，按 0 复位"></canvas>
+            <div id="pg-labels" aria-live="polite"></div>
+            <div id="pg-nav">
+              <span id="pg-help">拖动同步旋转</span>
+              <button data-view="0">正面</button><button data-view="90">侧面</button><button data-view="180">背面</button>
+              <span class="pg-spacer"></span>
+              <button data-zoom="0.75" aria-label="缩小">−</button><button data-zoom="1.333333" aria-label="放大模型">+</button>
+              <button id="pg-reset" aria-label="复位" title="复位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.8 8M4 4v6h6"/></svg></button>
+            </div>
+          </div>
+          <p id="pg-note" aria-live="polite"></p>
+          <p id="pg-constants"></p>
+        </div>
+      </div>
+      <details id="pg-setup">
+        <summary>本地环境与工作流</summary>
+        <p>在 Windows 上用 Conda 建了独立环境，装好 Python 3.12、PyTorch 2.8 和 CUDA 12.8 版运行库。用一个小算式确认 RTX 5070 Laptop（8 GB）能参与计算。</p>
+        <p>我在 ComfyUI 里接了三个节点。先读入透明 PNG 和遮罩，再用本地的混元 3D Mini 生成形体，最后保存为 GLB，在 Blender 里转过来看背面。</p>
+        <p>每只企鹅下方列的是三角面数和这台电脑上单次工作流的总耗时，未计入缓存命中。五次都用了同一张官方示例图。</p>
+        <a href="https://huggingface.co/tencent/Hunyuan3D-2mini" target="_blank" rel="noopener">模型页面 ↗</a>
+      </details>
+      <dialog id="pg-photo" aria-label="输入原图">
+        <form method="dialog"><button aria-label="关闭原图">×</button></form>
+        <img loading="lazy" src="penguins/source.png" alt="企鹅双手举起 HY3D 牌子，正面视角">
+        <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/assets/demo.png" target="_blank" rel="noopener">腾讯混元官方示例图 ↗</a>
+      </dialog>
+      <dialog id="pg-full" aria-label="放大对比企鹅白模"></dialog>
     </div>
   </main>
   </div>
