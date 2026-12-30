@@ -14,8 +14,8 @@
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
   <script defer src="work.js"></script>
-  <script defer src="catalog.js?v=007"></script>
-  <script defer src="days.js?v=007"></script>
+  <script defer src="catalog.js?v=008b"></script>
+  <script defer src="days.js?v=008"></script>
   <script defer src="home.js?v=006"></script>
   <link rel="stylesheet" href="dial.css">
   <script defer src="dial.js"></script>
@@ -26,6 +26,8 @@
   <script defer src="tour.js?v=20"></script>
   <link rel="stylesheet" href="penguins/lab.css">
   <script defer src="penguins/lab.js"></script>
+  <link rel="stylesheet" href="rim/view.css?v=2">
+  <script defer src="rim/view.js?v=2"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -49,9 +51,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="#007" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#008" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="#007"><small>DAY 007</small><strong>五只企鹅</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#008"><small>DAY 008</small><strong>从笔记本到云端</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -287,6 +289,60 @@
       </dialog>
       <dialog id="pg-full" aria-label="放大对比企鹅白模"></dialog>
     </div>
+    <section id="rim" hidden aria-labelledby="rim-title">
+      <header class="five-heading">
+        <h2 id="rim-title">从笔记本到云端</h2>
+        <button id="rm-source" aria-haspopup="dialog">看输入图 <span aria-hidden="true">↗</span></button>
+      </header>
+      <p class="question">昨天，笔记本上的混元 3D Mini 做出了<a href="#007">五只企鹅</a>。今天换成多视图版 2mv，连一根立柱的凹槽都扭成了波浪。我把生成这一步搬到腾讯云，自己部署了 Pixal3D。</p>
+      <ol id="rm-flow" aria-label="云端生产流程">
+       <li><small>01　笔记本</small><strong>Blender 备图</strong></li>
+       <li><small>02　腾讯云 A10 · 24 GB</small><strong>Pixal3D 批量生成</strong></li>
+       <li><small>03　回到本地</small><strong>验收 12 个模型</strong></li>
+      </ol>
+      <div id="rm-slot">
+       <div id="rm-lab">
+        <div class="rm-line">
+         <div id="rm-tabs" role="group" aria-label="实验对象">
+          <button data-id="01">立柱</button><button data-id="02">罗盘</button><button data-id="03">建筑</button><button data-id="04">建筑＋罗盘</button>
+         </div>
+         <button id="rm-big" aria-label="放大对照" title="放大对照"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg><span>放大</span></button>
+        </div>
+        <div id="rm-stage">
+         <div id="rm-shot"><div id="rm-pics"><img alt=""><img alt=""></div><canvas hidden tabindex="0" aria-label="两个白模联动。拖动或用方向键旋转，滚轮或加减键缩放。"></canvas>
+          <div id="rm-cap"><label><select aria-label="左边显示"></select></label><label><select aria-label="右边显示"></select></label></div>
+         </div>
+         <div id="rm-bar">
+          <div id="rm-views" role="group" aria-label="观察机位">
+           <button data-angle="top">俯视</button><button data-angle="side">后斜视</button><button data-angle="low">仰看</button><button data-angle="face">正面</button><button data-angle="focus" hidden>中心特写</button>
+          </div>
+          <div id="rm-zoom" hidden><button aria-label="缩小白模">−</button><button aria-label="放大白模">+</button></div>
+          <button id="rm-3d" aria-pressed="false">转动 3D</button>
+         </div>
+        </div>
+        <div id="rm-help" role="status"></div>
+        <p id="rm-note" aria-live="polite"></p>
+        <button id="rm-jump">看云端四图与六图的差别 →</button>
+       </div>
+      </div>
+      <details id="rm-eval" open>
+        <summary>云端的三组结果，和原模差多少？</summary>
+        <p>两次制作的取景和参数不同，本地结果只做视觉对照。下表只比较 Pixal3D 的三组输出，随上方对象切换。</p>
+        <table><thead><tr><th>输入</th><th>整体 F</th><th>隐藏面 F</th><th>轮廓 IoU</th></tr></thead><tbody></tbody></table>
+        <p>数值越接近 1，越像原模。F 同时看原模的表面找回了多少、生成的表面有多少对得上。允许的距离误差为原模包围盒对角线的 1%。隐藏面指六个输入角度都看不到、从其他机位还能看到的表面。轮廓用三个没交给 AI 的角度来比。</p>
+      </details>
+      <details id="rm-method"><summary>为什么上云？这批模型怎么生产？</summary>
+       <p>我先用笔记本的 RTX 5070 Laptop 在 ComfyUI 里跑混元 3D 2mv，四张图生成一个白模。换到腾讯云 A10 后，我能把 Pixal3D 的源码、权重和运行环境留在云端。这批任务的显存分配峰值在 16.31 到 16.51 GiB 之间。</p>
+       <p>我在 Blender 里给四个对象各拍了六张图，连同相机位置一起交给云端。A 组拍正面和左侧，B 组再加背面和右侧，C 组补上斜视和仰视。点「看输入图」可以看到每次多给了什么。</p>
+       <p>四个对象各跑三次，云端用约 47 分钟完成这一批。我把 12 个 GLB 取回笔记本，和原模型逐一对照。每次都用同一个随机种子（12345），输入图为 1024 × 1024 像素。这里统一用白模观察几何，去掉了贴图。</p>
+       <p>每个网格按表面积抽取 60 万点，排除从所有检测方向都看不见的点，再做双向距离比较。隐藏面单独比较。俯视、后斜视和低角度用来检查新视角下的轮廓，取交并比的平均值。</p>
+       <p>这一轮同时改变了图片数量和拍摄角度，只试了一个种子。接下来我想看看，给同一处细节拍一张特写，会不会比多拍一张全景更有用。</p>
+       <a href="#006">回看暮光环庭 ↗</a>　<a href="https://github.com/TencentARC/Pixal3D" target="_blank" rel="noopener">Pixal3D ↗</a>
+      </details>
+      <dialog id="rm-input" aria-labelledby="rm-in-title"><form method="dialog"><strong id="rm-in-title"></strong><button aria-label="关闭输入图">×</button></form><h3>本地 · 混元 3D 2mv</h3><div id="rm-local"></div><h3>云端 · Pixal3D</h3><div id="rm-cloud"></div><p>云端 A 组用前两张，B 组用前四张，C 组用全部六张。两轮分别取景，图中展示实际输入的缩略图。</p></dialog>
+      <dialog id="rm-full" aria-label="放大对照"></dialog>
+    </section>
+
   </main>
   </div>
   <div class="opening" aria-hidden="true">

@@ -5,14 +5,17 @@ const catalog = [
   {day:4, name:'从平面到立体', icon:'dial-cover.webp', panelId:'compass'},
   {day:5, name:'悬空的罗盘', icon:'five-icon.webp', panelId:'whiteform'},
   {day:6, name:'暮光环庭', icon:'dusk/cover.webp', panelId:'courtyard'},
-  {day:7, name:'五只企鹅', icon:'penguins/cover.jpg', panelId:'penguins'}
+  {day:7, name:'五只企鹅', icon:'penguins/cover.jpg', panelId:'penguins'},
+  {day:8, name:'从笔记本到云端', icon:'rim/B-01-face.webp', panelId:'rim'}
 ];
 const pad = n => String(n).padStart(3, '0');
 // 封面使用相同的画幅，直接取自作品的视觉元素。
 function image(day){
   const ink='#212120', red='#ff6149';
   let content='';
-  if(day===7){
+  if(day===8){
+    content='<rect width="300" height="200" fill="#123c3e"/><image href="rim/B-01-face.webp" x="50" y="0" width="200" height="200"/><svg width="150" height="200" overflow="hidden"><rect width="150" height="200" fill="#204c4b"/><image href="rim/L-01-face.webp" x="50" y="0" width="200" height="200"/></svg><path d="M150 0V200" stroke="#ff6149" stroke-width="2"/>';
+  }else if(day===7){
     content='<image href="penguins/cover.jpg" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
   }else if(day===6){
     content='<image href="dusk/cover.webp" width="300" height="200" preserveAspectRatio="xMidYMid slice"/>';
