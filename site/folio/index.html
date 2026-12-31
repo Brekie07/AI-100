@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'self'; img-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>文档预览</title>
+<style>
+*{box-sizing:border-box}html{background:#e3e6e9;color:#152742;font:16px system-ui,'Microsoft YaHei',sans-serif}body{margin:0}header{z-index:2;position:sticky;top:0;background:#faf6ee;box-shadow:0 1px 4px #1827391a}nav{display:flex;align-items:center;max-width:1220px;margin:auto;padding:0 20px;gap:20px;min-height:52px}b{flex:1}button{border:none;background:none;font:inherit;cursor:pointer;font-weight:600;color:#9f351b;padding:10px 0}button:disabled{opacity:.6;cursor:default}p{padding:22px;text-align:center}main{margin:0 auto;max-width:min(1230px, calc((100svh - 88px)*1.7143));padding:0 8px 24px}section{position:relative;aspect-ratio:12/7;scroll-margin-top:64px;margin:14px auto;background:#faf6ee;box-shadow:0 1px 6px #15274224}img{display:block;width:100%}a{display:block;position:absolute}a:focus-visible,a:hover{outline:2px solid #d35429;outline-offset:-2px;background:#ff896417}a:focus:not(:focus-visible){outline:none} [hidden]{display:none!important}
+@media(max-width:750px),(max-height:520px){main{max-width:100%;padding:0}nav{padding:0 12px;font-size:14px;gap:14px}section{margin:8px auto}header{position:static}section{scroll-margin-top:0}}
+</style></head>
+<body>
+<header hidden><nav><b></b><button id="home">项目目录</button><button id="download">下载 PDF</button></nav></header>
+<p id="status" role="status">正在打开文档…</p><main></main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),message=$('#status'),root=$('main');
+const frag=location.hash.slice(1);
+async function start(){
+ if(!/^[\w-]{43}$/.test(frag)){message.textContent='请从原始分享链接打开。';return}
+ if(!window.crypto?.subtle){message.textContent='请在系统浏览器中打开完整链接。';return}
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(frag.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ async function read(path){
+ const r=await fetch('./'+path+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('load');
+ const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
+ }
+ const info=JSON.parse(new TextDecoder().decode(await read('info')));
+ document.title=$('b').textContent=info.title;
+ const rows=info.slides.map((slide,i)=>{
+ let section=document.createElement('section'),image=new Image();
+ section.id='p'+i;image.alt=slide.text;section.append(image);root.append(section);
+ for(let [x,y,w,h,to] of slide.links){
+ const a=document.createElement('a');
+ Object.assign(a.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+ if(typeof to==='number'){
+ a.href='#p'+to;a.setAttribute('aria-label',to?'前往第 '+(to+1)+' 页':'返回目录');
+ a.onclick=e=>{e.preventDefault();document.getElementById('p'+to).scrollIntoView()};
+ }else{a.href=to;a.rel='noreferrer noopener';a.target='_blank';a.setAttribute('aria-label','打开项目网页 '+to)}
+ section.append(a);
+ }
+ return image
+ });
+ const view=async i=>{const data=await read('s'+i);rows[i].src=URL.createObjectURL(new Blob([data],{type:'image/webp'}));await rows[i].decode()};
+ await view(0);message.hidden=true;$('header').hidden=false;
+ $('#home').onclick=()=>scrollTo(0,0);
+ $('#download').onclick=async e=>{
+ let btn=e.currentTarget;btn.disabled=true;btn.textContent='下载中…';
+ try{const blob=new Blob([await read('doc')],{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=info.title+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);btn.textContent='下载 PDF'}catch{btn.textContent='重新下载'}finally{btn.disabled=false}
+ };
+ await Promise.all(rows.slice(1).map((_,i)=>view(i+1)));
+}
+start().catch(()=>{message.hidden=false;message.textContent='未能打开文档，请确认链接完整后刷新重试。'});
+</script></body></html>
