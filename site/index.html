@@ -14,9 +14,9 @@
   <script defer src="vendor/addon-fit.js"></script>
   <script defer src="blog.js"></script>
   <script defer src="work.js"></script>
-  <script defer src="catalog.js?v=008b"></script>
-  <script defer src="days.js?v=008"></script>
-  <script defer src="home.js?v=006"></script>
+  <script defer src="catalog.js?v=009c"></script>
+  <script defer src="days.js?v=009"></script>
+  <script defer src="home.js?v=009"></script>
   <link rel="stylesheet" href="dial.css">
   <script defer src="dial.js"></script>
   <link rel="stylesheet" href="orbit.css?v=19">
@@ -28,6 +28,8 @@
   <script defer src="penguins/lab.js"></script>
   <link rel="stylesheet" href="rim/view.css?v=2">
   <script defer src="rim/view.js?v=2"></script>
+  <link rel="stylesheet" href="newyear/first.css?v=009d">
+  <script defer src="newyear/first.js?v=009d"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -51,9 +53,9 @@
         <div class="tag" aria-hidden="true"><i></i>100 DAYS OF AI</div>
       </div>
       <div class="deck" aria-label="作品预览">
-        <a class="sheets" href="#008" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
+        <a class="sheets" href="#009" tabindex="-1" aria-hidden="true"><div></div><div></div><div class="cover"></div></a>
         <div class="picker">
-          <a class="pick" href="#008"><small>DAY 008</small><strong>从笔记本到云端</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+          <a class="pick" href="#009"><small>DAY 009 · 元旦特别三日挑战</small><strong>从零做游戏</strong><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
           <div class="pair"><button aria-label="上一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4 3 12l8 8"/></svg></button><i></i><button aria-label="下一件作品"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
         </div>
       </div>
@@ -343,6 +345,54 @@
       <dialog id="rm-full" aria-label="放大对照"></dialog>
     </section>
 
+    <section id="newyear" hidden aria-labelledby="ny-title">
+      <header class="ny-head">
+        <div class="ny-kicker"><span><i aria-hidden="true"></i>元旦特别三日挑战</span><span>第一天 <b>/</b> <time datetime="2027-01-01">2027.01.01</time></span></div>
+        <h2 id="ny-title">和 Codex 从零做游戏</h2>
+        <p>元旦假期，我打算用三天时间和 Codex 一起做一款第三人称动作游戏。这是我第一次做游戏。我负责定玩法和试玩，Codex 负责写代码、处理素材和打包。每次试玩，我都边玩边说要改的地方。</p>
+      </header>
+      <section class="ny-entry" aria-labelledby="ny-godot">
+        <h3 id="ny-godot">第一版 <span>Godot 4.8</span></h3>
+        <p>我先在对练场试了移动、锁定、挥剑和翻滚，把四刀连招改成了三刀。后来加了山路、两种小兵和山顶的 Boss。第一版叫《环庭试炼》，在 Windows 和本地网页上都能玩到通关。</p>
+        <div class="ny-shots">
+          <figure>
+            <button type="button" aria-label="放大查看对练场" aria-haspopup="dialog"><img loading="lazy" width="768" height="432" src="newyear/yard.png" alt="白甲角色和对手站在圆形对练场两侧"></button>
+            <figcaption>对练场</figcaption>
+          </figure>
+          <figure>
+            <button type="button" aria-label="放大查看极限闪避" aria-haspopup="dialog"><img loading="lazy" width="768" height="432" src="newyear/dodge.png" alt="白甲角色翻滚避开挥剑"></button>
+            <figcaption>极限闪避</figcaption>
+          </figure>
+          <figure>
+            <button type="button" aria-label="放大查看山路接敌" aria-haspopup="dialog"><img loading="lazy" width="768" height="432" src="newyear/soldier.png" alt="白甲角色在山路上与长矛盾兵交手"></button>
+            <figcaption>山路接敌</figcaption>
+          </figure>
+          <figure>
+            <button type="button" aria-label="放大查看山顶 Boss 战" aria-haspopup="dialog"><img loading="lazy" width="768" height="432" src="newyear/summit.webp" alt="守庭者在山顶平台上举起长剑"></button>
+            <figcaption>山顶 Boss 战</figcaption>
+          </figure>
+        </div>
+        <dialog class="ny-zoom" aria-labelledby="ny-enlarged"><img alt=""><div><span id="ny-enlarged"></span><button type="button" autofocus>关闭</button></div></dialog>
+      </section>
+      <section class="ny-entry" aria-labelledby="ny-notes">
+        <h3 id="ny-notes">试玩记录和第二轮调研</h3>
+        <p>试玩网页版时，我记下了几处不满意的地方。空挥的声音听着像塑料，Boss 握剑的姿势有点别扭，光看起手动作也分不清快刀和慢刀。</p>
+        <p>和上次做<a href="#005">罗盘</a>一样，我把第一版存了下来，整理完试玩记录，再让 Codex 查开发者的制作视频、开源项目和现成的动作库。重新开工时，我把范围缩到了动画、打击感、音效和镜头这四项。</p>
+      </section>
+      <section class="ny-entry" aria-labelledby="ny-unreal">
+        <h3 id="ny-unreal">第二版 <span>Unreal Engine 5.9</span></h3>
+        <p>第二版先做 Windows 版。练习场里放了一个持剑角色和一根木桩。我们关掉音效和特效，调整挥剑动作、命中时的停顿和木桩后退的距离。挥空和击中的声音单独剪出来试听。</p>
+        <p>接下来几版，我反复试了急停、转身、斜跑和出刀后的收招。到 C06 版，Codex 在四档帧率下测试了移动和镜头，记录了 120 次挥剑的判定结果。</p>
+        <figure>
+          <video controls muted playsinline preload="metadata" data-clip="unreal.mp4" data-still="practice.jpg" aria-labelledby="ny-ue-note"></video>
+          <figcaption id="ny-ue-note">C06 实机记录，连续换向和侧面挥剑</figcaption>
+        </figure>
+      </section>
+      <section class="ny-entry" aria-labelledby="ny-plan">
+        <h3 id="ny-plan">后两天的安排</h3>
+        <p>我把战斗、关卡、美术和音频分给不同的 Codex 对话。后两天先让角色从地面跳到墙上，沿墙移动、挥剑，再跳回地面。之后再把建筑、灯光、声音和界面接进来。</p>
+      </section>
+    </section>
   </main>
   </div>
   <div class="opening" aria-hidden="true">

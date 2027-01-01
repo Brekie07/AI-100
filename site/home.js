@@ -86,7 +86,10 @@
     current=n;
     const item=works[n];
     sheet.href=pick.href=item.url||'#'+pad(item.day);
-    pick.querySelector('small').textContent='DAY '+pad(item.day);
+    const deck=pick.closest('.deck');
+    if(item.special) deck.dataset.newyear=item.part;
+    else delete deck.dataset.newyear;
+    pick.querySelector('small').textContent='DAY '+pad(item.day)+(item.special?' · '+item.special:'');
     pick.querySelector('strong').textContent=item.name;
     cover.innerHTML=image(item.day);
     if(!reduce.matches) {

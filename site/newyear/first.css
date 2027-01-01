@@ -1,0 +1,65 @@
+/* 元旦三日共用标记，只有已收录的作品才设置 data-newyear。 */
+:root{--ny:#5840cf;--ny-bright:#6952eb}
+#days a[data-newyear] .face{background:var(--ny);border-radius:13%;overflow:hidden;box-shadow:0 0 0 1px #4327a422}
+#days a[data-newyear] .face img{filter:none;object-fit:cover}
+#days a[data-newyear] .face::after{mask:none}
+.reading main #days a.tile[data-newyear][aria-expanded=true]::after,.deck[data-newyear] .sheets>div:nth-child(2){background:var(--ny-bright)}
+.deck[data-newyear] .pick small,.entry[data-newyear] small,.entry[data-newyear] em{color:var(--ny)}
+.deck[data-newyear] .pick small{font-size:clamp(11px,.95vw,17px);letter-spacing:.015em}
+.entry[data-newyear] em{display:block;font:600 12px/1.5 var(--sans);letter-spacing:.02em;margin-top:3px}
+.entry[data-newyear]:before{background:var(--ny)}
+.entry[data-newyear]:is(:hover,:focus-visible) :is(small,em){color:white}
+@media(min-width:761px){
+ .reading:has(#newyear:not([hidden])) .board{position:sticky;top:calc(var(--head) + 44px)}
+ #days a[href="#008"]::before{inset:-12% -9% -9% -9%}
+ #days a[href="#009"]::before{inset:-12% -31% -9% -9%}
+}
+#newyear{min-width:0;font-family:"MiSans",var(--sans);color:#22211e}
+#newyear :is(h2,h3,p,figure){margin:0}
+#newyear .ny-kicker,#newyear .ny-kicker span{display:flex;align-items:center}
+#newyear .ny-kicker{justify-content:space-between;gap:6px;color:var(--ny);font-weight:750;font-size:14px;letter-spacing:.04em}
+#newyear .ny-kicker span{gap:10px}
+#newyear .ny-kicker b{opacity:.55}
+#newyear .ny-kicker time{font:600 13px var(--mono)}
+#newyear .ny-kicker i{width:5px;height:14px;margin:0 15px 0 3px;background:currentColor;transform:skew(-22deg);box-shadow:7px 0 #a397e4,14px 0 #d5cefa}
+#newyear h2{margin:14px 0 12px;font-size:clamp(28px,3.1vw,48px);line-height:1.22;font-weight:850;letter-spacing:-.048em}
+#newyear h3{font-size:clamp(21px,1.75vw,27px);letter-spacing:-.025em;line-height:1.3;margin:0 0 10px}
+#newyear h3 span{font:600 .65em var(--mono);color:var(--ny);letter-spacing:0;margin-left:5px}
+#newyear p{font-size:clamp(16px,1.2vw,19px);line-height:1.88;color:#393834;text-wrap:pretty}
+#newyear p+p{margin-top:12px}
+#newyear a{color:var(--ny);text-decoration:underline;text-underline-offset:3px}
+#newyear .ny-entry{margin-top:32px}
+#newyear figure{margin-top:17px}
+#newyear video{display:block;background:#242731;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+#newyear video:focus-visible{outline:3px solid var(--ny);outline-offset:2px}
+#newyear figcaption{font-size:14px;color:#625f59;margin-top:8px;line-height:1.6}
+@media(max-width:760px){
+ #newyear .ny-kicker{font-size:12px;letter-spacing:0}
+ #newyear .ny-kicker span{gap:6px}
+ #newyear .ny-kicker time{font-size:11px}
+ #newyear h2{font-size:clamp(24px,6.9vw,34px)}
+ #newyear .ny-entry{margin-top:25px}
+ #newyear figure{margin-top:14px}
+ #newyear figcaption{font-size:13px}
+ #newyear p{line-height:1.8}
+ .entry[data-newyear] em{font-size:11px}
+}
+@media(max-width:390px){
+ #newyear .ny-kicker span{gap:4px}
+ #newyear .ny-kicker{font-size:11px}
+ #newyear .ny-kicker time{font-size:10px}
+ .deck[data-newyear] .pick small{font-size:10px}
+}
+
+#newyear .ny-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+#newyear .ny-shots figure{margin:0}
+#newyear .ny-shots button{display:block;width:100%;background:none;border:none;padding:0;cursor:zoom-in}
+#newyear .ny-shots img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#newyear .ny-shots figcaption{margin-top:5px}
+#newyear .ny-zoom{width:min(94vw,1088px);max-width:94vw;max-height:95dvh;margin:auto;padding:0;border:0;color:#22211e;background:#faf9f5}
+#newyear .ny-zoom::backdrop{background:rgb(15 15 20 / 77%)}
+#newyear .ny-zoom img{display:block;width:100%;max-height:calc(95dvh - 48px);object-fit:contain;background:#151517}
+#newyear .ny-zoom div{display:flex;align-items:center;justify-content:space-between;padding-left:16px;font-size:15px}
+#newyear .ny-zoom button{background:none;border:0;font:inherit;color:var(--ny);cursor:pointer;padding:0 16px;min-height:46px}
+#newyear button:focus-visible{outline:2px solid var(--ny);outline-offset:-2px}
+@media(max-width:760px){#newyear .ny-shots{gap:12px 9px;margin-top:14px}}

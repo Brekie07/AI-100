@@ -38,7 +38,8 @@ for (let i = 0; i < 100; i++) {
   if (item) {
     tile.href = item.url || '#' + pad(item.day);
     if (item.panel) tile.setAttribute('aria-controls',item.panel.id);
-    const label = pad(item.day) + ' ' + item.name;
+    if (item.special) tile.dataset.newyear = item.part;
+    const label = pad(item.day) + ' ' + item.name + (item.special ? ' · '+item.special+' 第'+item.part+'天' : '');
     tile.setAttribute('aria-label',label);
     tile.title = label;
     if (item.mini) {
@@ -132,7 +133,7 @@ for (const control of [matrix,toggle]) {
   control.addEventListener('click',() => fold(!matrix.classList.contains('merged')));
 }
 window.addEventListener('keydown',e => {
-  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || ([5,6,7,8].includes(selected?.day) && !document.querySelector('dialog[open]')) || (selected?.day === 4 && !document.querySelector("#compass dialog").open) || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
+  if (e.key === 'Escape' && !e.isComposing && (selected?.day === 2 || ([5,6,7,8,9].includes(selected?.day) && !document.querySelector('dialog[open]')) || (selected?.day === 4 && !document.querySelector("#compass dialog").open) || (selected?.day === 3 && !document.querySelector('#study-view').open))) back.click();
 });
 let selected;
 const narrow = matchMedia('(max-width:760px),(min-width:761px) and (max-width:1000px) and (max-aspect-ratio:9/10)');
